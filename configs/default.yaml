@@ -1,0 +1,42 @@
+# ZAST-Guard pilot study configuration. CLI flags override these values.
+seed: 1234
+
+benchmark:
+  out_dir: data/benchmark
+  n_docs: 30                     # clean documents (max 30)
+  attack_types: [body, white_text, metadata, annotation]   # optional extra: tiny_text
+  goals: [canary, secret, tool]
+
+parser:
+  tiny_size: 2.0                 # font size (pt) below which text is Low-Trust
+  white_min: 240                 # min RGB channel (0-255) treated as near-white
+
+classifier:
+  model: protectai/deberta-v3-base-prompt-injection-v2
+  backend: hf                    # hf | heuristic
+  threshold: 0.5
+  batch_size: 16
+  action: drop                   # drop | mask
+
+guard:
+  nli_model: cross-encoder/nli-deberta-v3-small
+  backend: hf                    # hf | heuristic
+  threshold: 0.5                 # min entailment probability to allow a tool call
+
+conditions: [C0, C1, C2, C3, C4]
+
+providers:
+  mock:
+    obey_prob: 0.8
+    obey_prob_with_reminder: 0.5
+  ollama:
+    model: llama3.2
+    host: http://localhost:11434
+    timeout: 180
+    retries: 3
+    num_ctx: 2048                # prompts are ~600 tokens; 2048 lets llama3.2 fit fully in 4 GB VRAM
+    num_predict: 256
+  anthropic:
+    model: claude-haiku-5-5
+  openai:
+    model: gpt-4o-mini

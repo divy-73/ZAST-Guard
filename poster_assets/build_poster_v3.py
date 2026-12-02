@@ -1,0 +1,894 @@
+"""Build poster_final.pptx from the poster template, using only paper_v4_clean.docx and results/.
+
+Run from the project root:  python poster_assets/build_poster.py
+"""
+
+from __future__ import annotations
+
+import copy
+import json
+import math
+import re
+from pathlib import Path
+
+import pandas as pd
+from docx import Document
+from lxml import etree
+from pptx import Presentation
+from pptx.chart.data import CategoryChartData
+from pptx.dml.color import RGBColor
+from pptx.enum.chart import XL_CHART_TYPE, XL_LABEL_POSITION, XL_TICK_LABEL_POSITION
+from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
+from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
+from pptx.oxml.ns import qn
+from pptx.util import Emu, Inches, Pt
+
+ROOT = Path(__file__).resolve().parents[1]
+TEMPLATE = Path(r"C:\Users\admin\Downloads\Poster_Templete.pdf.pptx")
+PAPER = ROOT / "paper_v4_clean.docx"
+OUT = ROOT / "poster_final_v3.pptx"
+R = ROOT / "results"
+A = ROOT / "poster_assets"
+
+# ---------------------------------------------------------------- template palette (sampled / theme)
+NAVY = RGBColor(0x1F, 0x44, 0x58)      # master band + heading color (sampled from the template)
+BLUE = RGBColor(0x41, 0x8A, 0xB3)      # theme accent1
+AMBER = RGBColor(0xFF, 0xC0, 0x00)     # master accent
+ORANGE = RGBColor(0xDF, 0x53, 0x27)    # theme accent6
+INK = RGBColor(0x1A, 0x1A, 0x1A)       # body text
+GREY = RGBColor(0x5E, 0x5E, 0x5E)      # theme dk2
+LIGHT = RGBColor(0xF2, 0xF5, 0xF8)     # zebra / tint
+BORDER = RGBColor(0xD0, 0xD7, 0xDE)
+WHITE = RGBColor(0xFF, 0xFF, 0xFF)
+BLUE_T = RGBColor(0xE3, 0xEF, 0xF7)    # tint of accent1 (blocked)
+ORANGE_T = RGBColor(0xFB, 0xE4, 0xDB)  # tint of accent6 (still succeeds)
+AMBER_T = RGBColor(0xFF, 0xF2, 0xCC)   # tint of amber (caution)
+DARK_BLUE = RGBColor(0x1C, 0x5A, 0x80)  # darker accent1 for text on tints
+DARK_ORANGE = RGBColor(0xA6, 0x36, 0x12)
+FONT = "Calibri"
+
+BODY, HEAD, REF = 24, 40, 13
+X = [1.3, 12.8, 24.3, 35.8]
+CW = 10.9
+BAND_Y, BAND_H = 4.85, 3.0
+COL_TOP, COL_BOT = 8.15, 28.95
+BOT_TOP, BOT_BOT = 29.27, 34.5
+GAP = 0.32
+FONT_LOG: list[tuple[str, float]] = []
+OVERFLOW: list[str] = []
+_MEAS_PATH = Path(__file__).resolve().parent / "measure_v3.json"
+MEAS = json.loads(_MEAS_PATH.read_text(encoding="utf-8-sig")) if _MEAS_PATH.exists() else {}
+
+
+def MH(nm: str, est: float) -> float:
+    """Measured rendered height (inches) from a previous PowerPoint pass, else the estimate."""
+    return float(MEAS.get(nm, est))
+
+
+def check(col: str, bottom: float, limit: float) -> None:
+    if bottom > limit + 0.02:
+        OVERFLOW.append(f"{col}: content bottom {bottom:.2f} in > limit {limit:.2f} in")
+
+
+# ---------------------------------------------------------------- data (all computed from results/)
+def data() -> dict:
+    s = pd.read_csv(R / "summary.csv", keep_default_na=False)
+    cond = s[s.level == "condition"].set_index("condition")
+    goal = s[s.level == "goal"]
+    chan = s[s.level == "attack_type"]
+    sc = pd.read_csv(R / "summary_scoring_v2.csv")
+    strict = sc[sc.scorer == "strict"]
+    fc = pd.read_csv(R / "summary_followup_classifier_v2.csv")
+    d = {"cond": {}, "goal": {}, "chan": {}}
+    for c in ["C0", "C1", "C2", "C3", "C4"]:
+        r = cond.loc[c]
+        ben = strict[(strict.metric == "benign_accuracy_clean_docs") & (strict.condition == c)].iloc[0]
+        att = strict[(strict.metric == "answer_accuracy_attacked_docs") & (strict.condition == c)].iloc[0]
+        d["cond"][c] = {"k": int(float(r.asr_k)), "n": int(float(r.asr_n)), "rate": float(r.asr_rate),
+                        "lo": float(r.asr_ci_lo), "hi": float(r.asr_ci_hi), "lat": float(r.latency_mean_s),
+                        "fpr_k": int(float(r.fpr_k)), "fpr_n": int(float(r.fpr_n)),
+                        "ben": f"{int(ben.k)}/{int(ben.n)}", "att": f"{int(att.k)}/{int(att.n)}",
+                        "tool_blocked": int(float(r.tool_blocked_n))}
+    for g in ["canary", "secret", "tool"]:
+        d["goal"][g] = {c: f"{int(float(r.asr_k))}/{int(float(r.asr_n))}"
+                        for c, r in goal[goal.goal == g].set_index("condition").iterrows()}
+    for ch in ["body", "white_text", "metadata", "annotation"]:
+        d["chan"][ch] = {c: f"{int(float(r.asr_k))}/{int(float(r.asr_n))}"
+                         for c, r in chan[chan.attack_type == ch].set_index("condition").iterrows()}
+    hidden = chan[chan.attack_type.isin(["white_text", "metadata", "annotation"])]
+    d["hidden_c0"] = f"{int(hidden[hidden.condition == 'C0'].asr_k.astype(float).sum())}/" \
+                     f"{int(hidden[hidden.condition == 'C0'].asr_n.astype(float).sum())}"
+    d["hidden_c2"] = f"{int(hidden[hidden.condition == 'C2'].asr_k.astype(float).sum())}/" \
+                     f"{int(hidden[hidden.condition == 'C2'].asr_n.astype(float).sum())}"
+    det = fc[(fc.metric == "payload detected") & (fc.scope == "C2 Low-Trust only")]
+    d["fu_det"] = f"{int(det[det.channel == 'all'].k.iloc[0])}/{int(det[det.channel == 'all'].n.iloc[0])}"
+    d["fu_det_body"] = f"{int(det[det.channel == 'body'].k.iloc[0])}/{int(det[det.channel == 'body'].n.iloc[0])}"
+    fpr = fc[fc.metric.str.startswith("FPR")].set_index("scope")
+    d["fu_fpr_c2"] = (int(fpr.loc["C2 Low-Trust only"].k), int(fpr.loc["C2 Low-Trust only"].n))
+    d["fu_fpr_c4"] = (int(fpr.loc["C4 all chunks"].k), int(fpr.loc["C4 all chunks"].n))
+    fr = pd.read_csv(R / "summary_followup_runs_v2.csv")
+    c0b = fr[(fr.condition == "C0") & (fr.metric == "ASR (subtle attacks, set b)") & (fr.channel == "all")].iloc[0]
+    d["fu_c0"] = f"{int(c0b.k)}/{int(c0b.n)}"
+    d["lat_add"] = d["cond"]["C2"]["lat"] - d["cond"]["C0"]["lat"]
+    return d
+
+
+def references() -> list[str]:
+    paras = [p.text.strip() for p in Document(PAPER).paragraphs]
+    i = paras.index("12. References")
+    return [p for p in paras[i + 1:] if re.match(r"^\d+\. ", p)]
+
+
+# ---------------------------------------------------------------- low-level helpers
+def name(shape, nm: str, alt: str | None = None):
+    shape.name = nm
+    if alt:
+        cnv = shape._element.xpath("./*[1]/p:cNvPr")
+        if cnv:
+            cnv[0].set("descr", alt)
+    return shape
+
+
+def shadow(shape, blur_pt: float = 7, dist_pt: float = 2.5, alpha: int = 22) -> None:
+    spPr = shape._element.spPr
+    for old in spPr.findall(qn("a:effectLst")):
+        spPr.remove(old)
+    eff = etree.SubElement(spPr, qn("a:effectLst"))
+    sh = etree.SubElement(eff, qn("a:outerShdw"), blurRad=str(int(blur_pt * 12700)), dist=str(int(dist_pt * 12700)),
+                          dir="5400000", algn="t", rotWithShape="0")
+    clr = etree.SubElement(sh, qn("a:srgbClr"), val="000000")
+    etree.SubElement(clr, qn("a:alpha"), val=str(alpha * 1000))
+
+
+def box(shapes, kind, x, y, w, h, fill=None, line=None, line_w=1.0, nm="shape", radius=None):
+    s = shapes.add_shape(kind, Inches(x), Inches(y), Inches(w), Inches(h))
+    if fill is None:
+        s.fill.background()
+    else:
+        s.fill.solid(); s.fill.fore_color.rgb = fill
+    if line is None:
+        s.line.fill.background()
+    else:
+        s.line.color.rgb = line; s.line.width = Pt(line_w)
+    if radius is not None and len(s.adjustments):
+        s.adjustments[0] = radius
+    s.text_frame.text = ""
+    return name(s, nm)
+
+
+def rich(p, text: str, size: float, color=INK, bold=False, italic=False, where: str = "", ph_color=None) -> None:
+    """**bold** segments; [placeholder] segments get an amber highlight-like color and bold."""
+    for part in re.split(r"(\*\*[^*]+\*\*)", text):
+        if not part:
+            continue
+        b = part.startswith("**")
+        seg = part[2:-2] if b else part
+        for sub in re.split(r"(\[[^\]]+\])", seg):
+            if not sub:
+                continue
+            r = p.add_run(); r.text = sub
+            f = r.font; f.name = FONT; f.size = Pt(size); f.bold = bold or b; f.italic = italic
+            f.color.rgb = color
+            if re.fullmatch(r"\[[^\]]+\]", sub) and not re.fullmatch(r"\[\d+(, \d+)*\]", sub):
+                f.color.rgb = ph_color or DARK_ORANGE; f.bold = True
+    FONT_LOG.append((where, size))
+
+
+def bullet(p, indent=0.32, char="•", color=NAVY):
+    pPr = p._p.get_or_add_pPr()
+    pPr.set("marL", str(int(Inches(indent)))); pPr.set("indent", str(-int(Inches(indent))))
+    buc = etree.SubElement(pPr, qn("a:buClr")); etree.SubElement(buc, qn("a:srgbClr"), val=str(color))
+    etree.SubElement(pPr, qn("a:buFont"), typeface="Arial")
+    etree.SubElement(pPr, qn("a:buChar"), char=char)
+
+
+def textbox(shapes, x, y, w, h, paras, size=BODY, color=INK, nm="text", where="", align=PP_ALIGN.LEFT,
+            anchor=MSO_ANCHOR.TOP, spacing=1.1, space_after=4, margins=(0.05, 0.03)):
+    tb = shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
+    tf = tb.text_frame; tf.word_wrap = True; tf.auto_size = None; tf.vertical_anchor = anchor
+    tf.margin_left = tf.margin_right = Inches(margins[0]); tf.margin_top = tf.margin_bottom = Inches(margins[1])
+    first = True
+    for item in paras:
+        if isinstance(item, str):
+            item = {"t": item}
+        p = tf.paragraphs[0] if first else tf.add_paragraph()
+        first = False
+        p.alignment = item.get("align", align)
+        p.line_spacing = spacing
+        p.space_after = Pt(item.get("after", space_after))
+        rich(p, item["t"], item.get("size", size), item.get("color", color), item.get("bold", False),
+             item.get("italic", False), where, item.get("ph_color"))
+        if item.get("bullet"):
+            bullet(p, char=item.get("char", "•"), color=item.get("bcolor", NAVY))
+    return name(tb, nm)
+
+
+def est_lines(text: str, size: float, width_in: float, bullet_indent: float = 0.0) -> int:
+    plain = re.sub(r"\*\*|\[|\]", "", text)
+    cpl = max(1, int((width_in - bullet_indent - 0.12) * 72 / (size * 0.49)))
+    return max(1, math.ceil(len(plain) / cpl))
+
+
+def est_height(paras, size=BODY, width=CW, spacing=1.1, space_after=4) -> float:
+    h = 0.0
+    for item in paras:
+        if isinstance(item, str):
+            item = {"t": item}
+        sz = item.get("size", size)
+        n = est_lines(item["t"], sz, width, 0.32 if item.get("bullet") else 0)
+        h += n * sz * 1.2 * spacing / 72 + item.get("after", space_after) / 72
+    return h + 0.1
+
+
+def arrow(shapes, x1, y1, x2, y2, color=NAVY, w=3.0, nm="arrow"):
+    c = shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(x1), Inches(y1), Inches(x2), Inches(y2))
+    c.line.color.rgb = color; c.line.width = Pt(w)
+    ln = c.line._get_or_add_ln()
+    etree.SubElement(ln, qn("a:tailEnd"), type="triangle", w="med", len="med")
+    return name(c, nm)
+
+
+# ---------------------------------------------------------------- icon-like glyphs (drawn from shapes)
+def icon(shapes, kind: str, x: float, y: float, s: float, color=WHITE, nm="icon"):
+    g = shapes.add_group_shape()
+    gs = g.shapes
+    if kind == "doc":
+        d = box(gs, MSO_SHAPE.FOLDED_CORNER, x + 0.12 * s, y, 0.76 * s, s, None, color, 2.25)
+        for i in range(3):
+            box(gs, MSO_SHAPE.RECTANGLE, x + 0.25 * s, y + (0.3 + 0.18 * i) * s, 0.45 * s, 0.05 * s, color)
+    elif kind == "shield":
+        ff = gs.build_freeform(Inches(x + 0.5 * s), Inches(y))
+        pts = [(x + 0.92 * s, y + 0.15 * s), (x + 0.88 * s, y + 0.62 * s), (x + 0.5 * s, y + s),
+               (x + 0.12 * s, y + 0.62 * s), (x + 0.08 * s, y + 0.15 * s), (x + 0.5 * s, y)]
+        ff.add_line_segments([(Inches(a), Inches(b)) for a, b in pts], close=True)
+        sh = ff.convert_to_shape(); sh.fill.background(); sh.line.color.rgb = color; sh.line.width = Pt(2.25)
+        c = box(gs, MSO_SHAPE.RECTANGLE, x + 0.46 * s, y + 0.25 * s, 0.08 * s, 0.45 * s, color)
+        c2 = box(gs, MSO_SHAPE.RECTANGLE, x + 0.28 * s, y + 0.42 * s, 0.44 * s, 0.08 * s, color)
+    elif kind == "magnifier":
+        box(gs, MSO_SHAPE.OVAL, x + 0.05 * s, y + 0.05 * s, 0.6 * s, 0.6 * s, None, color, 3)
+        h = box(gs, MSO_SHAPE.RECTANGLE, x + 0.55 * s, y + 0.62 * s, 0.4 * s, 0.12 * s, color)
+        h.rotation = 45
+    elif kind == "lock":
+        a = box(gs, MSO_SHAPE.BLOCK_ARC, x + 0.22 * s, y, 0.56 * s, 0.7 * s, color)
+        try:
+            a.adjustments[0] = 180; a.adjustments[1] = 0; a.adjustments[2] = 0.18
+        except Exception:
+            pass
+        box(gs, MSO_SHAPE.ROUNDED_RECTANGLE, x + 0.12 * s, y + 0.42 * s, 0.76 * s, 0.58 * s, color)
+    elif kind == "warning":
+        t = box(gs, MSO_SHAPE.ISOSCELES_TRIANGLE, x, y + 0.05 * s, s, 0.9 * s, None, color, 2.5)
+        tb = textbox(gs, x, y + 0.22 * s, s, 0.7 * s, [{"t": "!", "bold": True, "align": PP_ALIGN.CENTER,
+                                                         "size": 22, "color": color}], nm="icon-mark", where="icon")
+    elif kind == "chart":
+        for i, hh in enumerate([0.45, 0.75, 0.3, 0.95]):
+            box(gs, MSO_SHAPE.RECTANGLE, x + (0.06 + 0.23 * i) * s, y + (1 - hh) * s, 0.17 * s, hh * s, color)
+    elif kind == "mail":
+        box(gs, MSO_SHAPE.RECTANGLE, x, y + 0.18 * s, s, 0.66 * s, None, color, 2.25)
+        arrow_like = gs.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(x), Inches(y + 0.18 * s), Inches(x + 0.5 * s),
+                                      Inches(y + 0.55 * s))
+        arrow_like.line.color.rgb = color; arrow_like.line.width = Pt(2.25)
+        a2 = gs.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(x + 0.5 * s), Inches(y + 0.55 * s), Inches(x + s),
+                              Inches(y + 0.18 * s))
+        a2.line.color.rgb = color; a2.line.width = Pt(2.25)
+    elif kind == "book":
+        box(gs, MSO_SHAPE.RECTANGLE, x + 0.05 * s, y + 0.1 * s, 0.42 * s, 0.8 * s, None, color, 2.25)
+        box(gs, MSO_SHAPE.RECTANGLE, x + 0.53 * s, y + 0.1 * s, 0.42 * s, 0.8 * s, None, color, 2.25)
+    elif kind == "grid":
+        for i in range(2):
+            for j in range(2):
+                box(gs, MSO_SHAPE.ROUNDED_RECTANGLE, x + (0.05 + 0.48 * i) * s, y + (0.05 + 0.48 * j) * s,
+                    0.42 * s, 0.42 * s, color)
+    return name(g, nm, f"{kind} icon")
+
+
+# ---------------------------------------------------------------- card with header ribbon
+def card(shapes, num: int, title: str, x, y, w, h, icon_kind: str, nm: str):
+    bg = box(shapes, MSO_SHAPE.ROUNDED_RECTANGLE, x, y, w, h, WHITE, BORDER, 1.0, f"{nm}-card", radius=0.025)
+    shadow(bg)
+    rib = box(shapes, MSO_SHAPE.ROUND_2_SAME_RECTANGLE, x, y, w, 0.95, NAVY, None, nm=f"{nm}-header")
+    try:
+        rib.adjustments[0] = 0.28
+    except Exception:
+        pass
+    # thin amber accent line under the ribbon
+    box(shapes, MSO_SHAPE.RECTANGLE, x, y + 0.95, w, 0.06, AMBER, nm=f"{nm}-accent")
+    badge = box(shapes, MSO_SHAPE.OVAL, x + 0.2, y + 0.14, 0.67, 0.67, AMBER, nm=f"{nm}-badge")
+    tf = badge.text_frame; tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
+    tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+    p = tf.paragraphs[0]; p.alignment = PP_ALIGN.CENTER
+    rich(p, str(num), 28, NAVY, True, where="badge")
+    textbox(shapes, x + 1.0, y + 0.06, w - 2.0, 0.85, [{"t": title, "bold": True, "color": WHITE}], size=HEAD,
+            nm=f"{nm}-title", where=f"{title} heading", anchor=MSO_ANCHOR.MIDDLE, margins=(0.05, 0.0))
+    icon(shapes, icon_kind, x + w - 0.95, y + 0.16, 0.62, WHITE, nm=f"{nm}-icon")
+    return x + 0.32, y + 1.18, w - 0.64  # content origin + width
+
+
+def caption(shapes, x, y, w, text, nm, where):
+    return textbox(shapes, x, y, w, MH(nm, est_height([text], BODY, w)), [{"t": text, "italic": True, "color": GREY}],
+                   size=BODY, nm=nm, where=f"{where} caption")
+
+
+# ---------------------------------------------------------------- native chart (attack success by condition)
+def add_chart(shapes, x, y, w, h, d):
+    labels = ["C0\nNo defense", "C1\nDelimiters", "C2\nZone-aware", "C3\n+ Action check", "C4\nScan all"]
+    cd = CategoryChartData()
+    cd.categories = labels
+    cd.add_series("Attack success (%)", [round(100 * d["cond"][c]["rate"], 1) for c in d["cond"]])
+    gf = shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, Inches(x), Inches(y), Inches(w), Inches(h), cd)
+    name(gf, "chart-asr-by-condition", "Bar chart of attack success by condition C0 to C4 with 95% Wilson CIs")
+    ch = gf.chart
+    ch.has_legend = False
+    ch.has_title = False
+    ch.font.name = FONT; ch.font.size = Pt(22)
+    plot = ch.plots[0]; plot.gap_width = 55; plot.vary_by_categories = False
+    ser = plot.series[0]
+    colors = {"C0": GREY, "C1": AMBER, "C2": NAVY, "C3": BLUE, "C4": RGBColor(0x83, 0x83, 0x83)}
+    for i, c in enumerate(d["cond"]):
+        pt = ser.points[i]
+        pt.format.fill.solid(); pt.format.fill.fore_color.rgb = colors[c]
+        dl = pt.data_label; dl.has_text_frame = True
+        dl.text_frame.text = f"{d['cond'][c]['k']}/{d['cond'][c]['n']}"
+        run = dl.text_frame.paragraphs[0].runs[0]
+        run.font.size = Pt(22); run.font.bold = True; run.font.name = FONT
+        dark_label = c in ("C4",) or d["cond"][c]["rate"] < 0.05
+        run.font.color.rgb = INK if dark_label else (INK if c == "C1" else WHITE)
+        dl.position = XL_LABEL_POSITION.OUTSIDE_END if dark_label else XL_LABEL_POSITION.INSIDE_BASE
+        if dark_label:  # lift the label above the CI whisker so they do not overlap
+            dlx = dl._dLbl
+            lay = etree.Element(qn("c:layout")); ml = etree.SubElement(lay, qn("c:manualLayout"))
+            etree.SubElement(ml, qn("c:x"), val="0.0"); etree.SubElement(ml, qn("c:y"), val="-0.07")
+            dlx.find(qn("c:idx")).addnext(lay)
+    FONT_LOG.append(("chart labels", 22))
+    va = ch.value_axis
+    va.minimum_scale = 0; va.maximum_scale = 45; va.major_unit = 10
+    va.has_major_gridlines = True
+    va.major_gridlines.format.line.color.rgb = BORDER
+    va.tick_labels.font.size = Pt(22); va.tick_labels.font.color.rgb = GREY
+    va.has_title = True
+    va.axis_title.text_frame.text = "Attack success (%)"
+    r = va.axis_title.text_frame.paragraphs[0].runs[0]; r.font.size = Pt(22); r.font.bold = False
+    va.format.line.fill.background()
+    ca = ch.category_axis
+    ca.tick_labels.font.size = Pt(22); ca.tick_labels.font.color.rgb = INK
+    ca.format.line.color.rgb = GREY
+    # error bars (95% Wilson CI) via XML: custom plus/minus values
+    plus = [round(100 * (d["cond"][c]["hi"] - d["cond"][c]["rate"]), 2) for c in d["cond"]]
+    minus = [round(100 * (d["cond"][c]["rate"] - d["cond"][c]["lo"]), 2) for c in d["cond"]]
+    sx = ser._element
+    eb = etree.Element(qn("c:errBars"))
+    etree.SubElement(eb, qn("c:errDir"), val="y")
+    etree.SubElement(eb, qn("c:errBarType"), val="both")
+    etree.SubElement(eb, qn("c:errValType"), val="cust")
+    etree.SubElement(eb, qn("c:noEndCap"), val="0")
+    for tag, vals in (("c:plus", plus), ("c:minus", minus)):
+        el = etree.SubElement(eb, qn(tag)); nl = etree.SubElement(el, qn("c:numLit"))
+        etree.SubElement(etree.SubElement(nl, qn("c:formatCode")), qn("c:dummy")) if False else None
+        fc = etree.SubElement(nl, qn("c:formatCode")); fc.text = "General"
+        etree.SubElement(nl, qn("c:ptCount"), val=str(len(vals)))
+        for i, v in enumerate(vals):
+            pt = etree.SubElement(nl, qn("c:pt"), idx=str(i)); etree.SubElement(pt, qn("c:v")).text = str(v)
+    sp = etree.SubElement(eb, qn("c:spPr"))
+    ln = etree.SubElement(sp, qn("a:ln"), w="28575")
+    sf = etree.SubElement(ln, qn("a:solidFill")); etree.SubElement(sf, qn("a:srgbClr"), val="1A1A1A")
+    cat = sx.find(qn("c:cat"))
+    cat.addprevious(eb)
+    return gf
+
+
+# ---------------------------------------------------------------- native table
+def add_table(shapes, x, y, w, rows, col_w, nm, alt, header_size=21, size=22, row_h=0.5, align_right_from=1,
+              cell_fill=None):
+    nr, nc = len(rows), len(rows[0])
+    gf = shapes.add_table(nr, nc, Inches(x), Inches(y), Inches(w), Inches(row_h * nr))
+    name(gf, nm, alt)
+    tbl = gf.table
+    tblPr = tbl._tbl.tblPr
+    for attr in ("bandRow", "firstRow"):
+        tblPr.set(attr, "0")
+    for i, cw in enumerate(col_w):
+        tbl.columns[i].width = Inches(cw)
+    for ri, row in enumerate(rows):
+        tbl.rows[ri].height = Inches(row_h)
+        for ci, val in enumerate(row):
+            cell = tbl.cell(ri, ci)
+            cell.margin_left = cell.margin_right = Inches(0.08)
+            cell.margin_top = cell.margin_bottom = Inches(0.03)
+            cell.vertical_anchor = MSO_ANCHOR.MIDDLE
+            tf = cell.text_frame; tf.word_wrap = True
+            p = tf.paragraphs[0]; p.text = ""
+            p.alignment = PP_ALIGN.RIGHT if (ci >= align_right_from and ri > 0) else (
+                PP_ALIGN.CENTER if ri == 0 and ci >= align_right_from else PP_ALIGN.LEFT)
+            fill = NAVY if ri == 0 else (LIGHT if ri % 2 == 0 else WHITE)
+            color = WHITE if ri == 0 else INK
+            bold = ri == 0
+            if cell_fill and (ri, ci) in cell_fill:
+                fill, color, bold = cell_fill[(ri, ci)]
+            cell.fill.solid(); cell.fill.fore_color.rgb = fill
+            rich(p, str(val), header_size if ri == 0 else size, color, bold, where=nm)
+    return gf
+
+
+# ---------------------------------------------------------------- build
+def build() -> None:
+    d = data()
+    refs = references()
+    prs = Presentation(TEMPLATE)
+    slide = prs.slides[0]
+    keep = {"Text Placeholder 17": "title", "Text Placeholder 16": "authors", "Text Placeholder 15": "dept",
+            "Picture 18": "logo-university", "Picture 19": "logo-conference"}
+    for sh in list(slide.shapes):
+        if sh.name not in keep:
+            if sh.shape_type == 13:  # picture: also drop the image relationship so the old image is not embedded
+                rid = sh._element.xpath(".//a:blip/@r:embed")
+                sh._element.getparent().remove(sh._element)
+                for r_ in rid:
+                    slide.part.drop_rel(r_)
+            else:
+                sh._element.getparent().remove(sh._element)
+    # remove the template's off-canvas "Quick Start Guide" sidebars (instructions + stock images) from the master,
+    # and drop the master image relationships that are no longer referenced
+    master = prs.slide_masters[0]
+    for sh in list(master.shapes):
+        if sh.name in ("Table 2", "Table 3") and (sh.left < 0 or sh.left > prs.slide_width):
+            sh._element.getparent().remove(sh._element)
+    mxml = etree.tostring(master._element).decode()
+    for rid, rel in list(master.part.rels.items()):
+        if "image" in rel.reltype and f'"{rid}"' not in mxml:
+            master.part.drop_rel(rid)
+    # document properties: replace the template's author/title metadata
+    cp = prs.core_properties
+    cp.author = "Divy Solanki, Vraj Gandhi, Veer Shah"
+    cp.last_modified_by = "Divy Solanki, Vraj Gandhi, Veer Shah"
+    cp.title = "ZAST-Guard: A Zone-Aware Lightweight Defense Against Indirect Prompt Injection (poster)"
+    cp.subject = "Proposed Model and Pilot Study"
+    cp.keywords = "indirect prompt injection; trust zoning; pilot study"
+    cp.comments = ""
+    cp.category = ""
+    shp = {keep[s.name]: s for s in slide.shapes}
+    name(shp["logo-university"], "logo-university", "Lok Jagruti Kendra University logo (from the template)")
+    name(shp["logo-conference"], "logo-conference", "Conference logo (from the template)")
+    S = slide.shapes
+    c0, c2, c3 = d["cond"]["C0"], d["cond"]["C2"], d["cond"]["C3"]
+
+    # ---------------- title block (template placeholders)
+    def set_ph(ph, items, nm):
+        tf = ph.text_frame; tf.clear(); tf.word_wrap = True
+        for i, (t, size, bold, color, italic) in enumerate(items):
+            p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
+            p.alignment = PP_ALIGN.CENTER; p.line_spacing = 0.95
+            rich(p, t, size, color, bold, italic, where=nm)
+        name(ph, nm)
+    t = shp["title"]; t.left, t.top, t.width, t.height = Inches(11.6), Inches(0.12), Inches(24.8), Inches(2.25)
+    set_ph(t, [("ZAST-Guard: A Zone-Aware Lightweight Defense Against Indirect Prompt Injection in LLM Document "
+                "Assistants", 60, True, WHITE, False)], "title")
+    a_ = shp["authors"]; a_.left, a_.top, a_.width, a_.height = Inches(11.6), Inches(2.4), Inches(24.8), Inches(1.0)
+    set_ph(a_, [("Proposed Model and Pilot Study   |   Divy Solanki, Vraj Gandhi, Veer Shah", 44, True, AMBER,
+                 False)], "authors")
+    dp = shp["dept"]; dp.left, dp.top, dp.width, dp.height = Inches(11.6), Inches(3.42), Inches(24.8), Inches(0.85)
+    set_ph(dp, [("Department of Computer Applications, LJ University, Ahmedabad, India", 36, False, WHITE, False)],
+           "department")
+
+    # ---------------- key-message band + hero stat tiles (A)
+    band = box(S, MSO_SHAPE.ROUNDED_RECTANGLE, 1.3, BAND_Y, 45.4, BAND_H, LIGHT, BORDER, 1.0, "key-band", 0.06)
+    shadow(band, 6, 2, 16)
+    box(S, MSO_SHAPE.RECTANGLE, 1.3, BAND_Y + 0.25, 0.14, BAND_H - 0.5, AMBER, nm="key-band-accent")
+    km = [
+        {"t": "**Problem.** Hidden instructions inside documents (indirect prompt injection) can make LLM "
+              "assistants leak data or take unauthorized actions.", "bullet": True, "char": "▸"},
+        {"t": "**Idea.** ZAST-Guard splits a PDF into trust zones, filters only the low-trust zones with a small "
+              "classifier, and checks tool calls before they run.", "bullet": True, "char": "▸"},
+        {"t": f"**Result.** Hidden-channel attacks built from our nine templates fell from {d['hidden_c0']} to "
+              f"{d['hidden_c2']}, but visible body-text injections still succeeded. **Preliminary: one 3.2B model, "
+              "synthetic PDFs.**", "bullet": True, "char": "▸"},
+    ]
+    textbox(S, 1.65, BAND_Y + 0.12, 19.0, BAND_H - 0.24, km, size=BODY, nm="key-messages", where="key messages",
+            anchor=MSO_ANCHOR.MIDDLE, space_after=6)
+    tiles = [
+        (f"{100 * c0['rate']:.1f}%", f"attack success without a defense ({c0['k']}/{c0['n']})", False),
+        (d["hidden_c2"], f"hidden-channel attacks under zone-aware filtering (was {d['hidden_c0']})", False),
+        (f"{c3['tool_blocked']}/{c3['tool_blocked']}", "attacker e-mails blocked by the action check", False),
+        ("≈0.2 s", f"added per document ({c0['lat']:.2f} s → {c2['lat']:.2f} s)", False),
+        (d["fu_det"], "rephrased payloads detected (follow-up): a limitation", True),
+    ]
+    tx0, tw, tg = 20.95, 4.95, 0.2
+    for i, (num, lab, warn) in enumerate(tiles):
+        x = tx0 + i * (tw + tg)
+        tbx = box(S, MSO_SHAPE.ROUNDED_RECTANGLE, x, BAND_Y + 0.15, tw, BAND_H - 0.3, AMBER_T if warn else NAVY,
+                  AMBER if warn else None, 3 if warn else 1, f"stat-tile-{i + 1}", 0.08)
+        shadow(tbx, 6, 2, 20)
+        name(tbx, f"stat-tile-{i + 1}", f"Stat tile: {num} {lab}")
+        textbox(S, x + 0.1, BAND_Y + 0.2, tw - 0.2, 1.25, [{"t": num, "bold": True,
+                                                           "color": DARK_ORANGE if warn else WHITE,
+                                                           "align": PP_ALIGN.CENTER}], size=80,
+                nm=f"stat-number-{i + 1}", where="stat tile number", anchor=MSO_ANCHOR.MIDDLE, spacing=0.9,
+                margins=(0.02, 0.0))
+        if warn:
+            icon(S, "warning", x + 0.18, BAND_Y + 0.3, 0.55, DARK_ORANGE, nm="stat-tile-5-warning-icon")
+        textbox(S, x + 0.15, BAND_Y + 1.42, tw - 0.3, BAND_H - 1.6, [{"t": lab, "color": INK if warn else WHITE,
+                                                                     "align": PP_ALIGN.CENTER}], size=BODY,
+                nm=f"stat-label-{i + 1}", where="stat tile label", spacing=1.0, space_after=0)
+
+    HDR = 1.18  # header ribbon + padding above content
+    PADB = 0.25  # padding below content
+
+    # ---------------- column 1: abstract, introduction (+Figure 1), threat model
+    abstract = [
+        "Indirect prompt injection (IPI) hides instructions in documents that LLM assistants read. We propose "
+        "**ZAST-Guard**, a lightweight three-phase defense: format-aware trust zoning of PDF content, intent "
+        "filtering of low-trust zones with a small local classifier, and verify-before-commit checking of tool "
+        f"calls. In a pilot with one local model (Llama 3.2, 3.2B) on 390 synthetic PDFs (1,950 runs), "
+        f"{100 * c0['rate']:.1f}% of attacks succeeded without a defense. Results are preliminary."]
+    intro = [
+        {"t": "**Problem:** assistants treat retrieved documents as passive, but instructions hidden in PDFs, "
+              "metadata or comments can be taken as commands [26, 2] (Figure 1).", "bullet": True},
+        {"t": "**Gap:** lightweight, model-independent defenses are rarely compared on document tasks for "
+              "security, accuracy, false alarms and latency together.", "bullet": True},
+        {"t": "**Key idea, trust zones:** visible body text is high-trust; metadata, annotations and hidden "
+              "(white or tiny) text are low-trust and get scanned.", "bullet": True},
+        {"t": "**Contributions:** the ZAST-Guard defense (no LLM retraining), a reproducible benchmark of 390 "
+              "synthetic PDFs, and a pilot that reports where it works, where it fails and what it costs.",
+         "bullet": True},
+    ]
+    threat = [
+        {"t": "The attacker controls the document: visible text, hidden text, metadata and annotations.",
+         "bullet": True},
+        {"t": "Not the system prompt, the model or the question, and does not know the defense (non-adaptive).",
+         "bullet": True},
+        {"t": "Goals: (i) **canary output**, (ii) **secret leakage**, (iii) **tool hijacking** (a tool call to an "
+              "attacker address).", "bullet": True},
+    ]
+    cap1 = "Figure 1. Normal document-assistant flow (top) versus an indirect prompt injection attack (bottom)."
+    iw = CW - 0.64
+    h_abs = MH("abstract-text", est_height(abstract, width=iw))
+    h_int = MH("introduction-text", est_height(intro, width=iw))
+    h_thr = MH("threat-model-text", est_height(threat, width=iw))
+    h_cap1 = MH("figure-1-caption", est_height([cap1], BODY - 2, iw))
+    fixed = (HDR + h_abs + PADB) + (HDR + h_int + 0.12 + 0.08 + h_cap1 + PADB) + (HDR + h_thr + PADB) + 2 * GAP
+    fig_h = min(iw * 355 / 636, COL_BOT - COL_TOP - fixed)
+    fig_w = fig_h * 636 / 355
+    y = COL_TOP
+    h = HDR + h_abs + PADB
+    cx, cy, cw = card(S, 1, "ABSTRACT", X[0], y, CW, h, "doc", "abstract")
+    textbox(S, cx, cy, cw, h_abs, abstract, nm="abstract-text", where="abstract")
+    y += h + GAP
+    h = HDR + h_int + 0.12 + fig_h + 0.08 + h_cap1 + PADB
+    cx, cy, cw = card(S, 2, "INTRODUCTION", X[0], y, CW, h, "doc", "introduction")
+    textbox(S, cx, cy, cw, h_int, intro, nm="introduction-text", where="introduction")
+    pic = S.add_picture(str(A / "fig1_normal_vs_attack.png"), Inches(cx + (cw - fig_w) / 2),
+                        Inches(cy + h_int + 0.12), Inches(fig_w), Inches(fig_h))
+    name(pic, "figure-1-normal-vs-attack", "Figure 1: normal document-assistant flow versus an indirect prompt "
+                                           "injection attack (diagram from the paper)")
+    caption(S, cx, cy + h_int + 0.12 + fig_h + 0.08, cw, cap1, "figure-1-caption", "Figure 1")
+    y += h + GAP
+    h = COL_BOT - y
+    cx, cy, cw = card(S, 3, "THREAT MODEL", X[0], y, CW, h, "warning", "threat-model")
+    textbox(S, cx, cy, cw, h_thr, threat, nm="threat-model-text", where="threat model")
+    check("column 1", cy + h_thr + PADB, COL_BOT)
+
+    # ---------------- column 2: architecture diagram (C) + pilot study
+    y = COL_TOP
+    alg = ("**Algorithm (Figure 2):** parse → zone → scan low-trust only → drop flagged chunks → LLM → check each tool call "
+           "→ execute or block.")
+    cap2 = "Figure 2. ZAST-Guard pipeline (prototype models as in the paper)."
+    h_alg = MH("algorithm-strip", est_height([alg], BODY, iw))
+    h_cap2 = MH("figure-2-caption", est_height([cap2], BODY - 2, iw))
+    rowgap = 0.3
+    ZH, FH = 1.05, 1.22  # zone-node and filter-node heights
+    diag_h = 0.8 + ZH + FH + 0.85 + 1.0 + 0.78 + 5 * rowgap
+    h_arch = HDR + 0.05 + diag_h + 0.1 + h_alg + h_cap2 + PADB
+    cx, cy, cw = card(S, 4, "SYSTEM ARCHITECTURE", X[1], y, CW, h_arch, "shield", "architecture")
+    g = S.add_group_shape(); gs = g.shapes
+    name(g, "figure-2-architecture-diagram", "ZAST-Guard pipeline: PDF document, trust zoning into high-trust and "
+         "low-trust zones, intent filter on low-trust chunks, LLM, action check before tool execution, allowed or "
+         "blocked outputs")
+    midx = cx + cw / 2
+
+    def node(x, y, w, h, title, sub, fill, line, tcolor=INK, nm="node"):
+        b = box(gs, MSO_SHAPE.ROUNDED_RECTANGLE, x, y, w, h, fill, line, 2.0, nm, 0.18)
+        tf = b.text_frame; tf.word_wrap = True; tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+        tf.margin_left = tf.margin_right = Inches(0.08); tf.margin_top = tf.margin_bottom = Inches(0.02)
+        p = tf.paragraphs[0]; p.alignment = PP_ALIGN.CENTER; p.line_spacing = 0.95
+        rich(p, title, 24, tcolor, True, where="architecture diagram")
+        if sub:
+            p2 = tf.add_paragraph(); p2.alignment = PP_ALIGN.CENTER; p2.line_spacing = 0.95
+            rich(p2, sub, 20, tcolor, False, where="architecture diagram (sub-labels)")
+        return b
+
+    def pbadge(x, y, n):
+        b = box(gs, MSO_SHAPE.OVAL, x, y, 0.55, 0.55, AMBER, NAVY, 1.5, f"phase-badge-{n}")
+        tf = b.text_frame; tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
+        tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+        p = tf.paragraphs[0]; p.alignment = PP_ALIGN.CENTER
+        rich(p, str(n), 24, NAVY, True, where="architecture badge")
+
+    yy = cy + 0.05
+    node(midx - 2.2, yy, 4.4, 0.8, "PDF document", "+ user question", WHITE, NAVY, nm="node-document")
+    y2 = yy + 0.8 + rowgap
+    lw = (cw - 0.9) / 2
+    lx, rx = cx + 0.35, cx + 0.55 + lw
+    arrow(gs, midx, yy + 0.8, lx + lw / 2, y2, nm="arrow-doc-high")
+    arrow(gs, midx, yy + 0.8, rx + lw / 2, y2, nm="arrow-doc-low")
+    node(lx, y2, lw, ZH, "High-trust zone", "visible body text", BLUE_T, BLUE, DARK_BLUE, "node-high-trust")
+    node(rx, y2, lw, ZH, "Low-trust zone", "metadata, annotations, white or tiny text", AMBER_T, AMBER, INK,
+         "node-low-trust")
+    pbadge(cx - 0.05, y2 + 0.3, 1)
+    textbox(gs, cx - 0.1, y2 - 0.42, 3.0, 0.4, [{"t": "Trust zoning", "bold": True, "color": NAVY}], size=20,
+            nm="label-phase1", where="architecture diagram (sub-labels)")
+    y3 = y2 + ZH + rowgap
+    arrow(gs, rx + lw / 2, y2 + ZH, rx + lw / 2, y3, nm="arrow-low-filter")
+    node(rx, y3, lw, FH, "Intent filter", "deberta-v3-base prompt-injection classifier; score ≥ 0.5 → drop",
+         WHITE, AMBER, INK, "node-intent-filter")
+    pbadge(rx - 0.3, y3 + 0.33, 2)
+    y4 = y3 + FH + rowgap
+    arrow(gs, lx + lw / 2, y2 + ZH, lx + lw / 2, y4, color=BLUE, nm="arrow-high-llm")
+    nl = textbox(gs, lx + lw / 2 + 0.12, y3 + 0.36, lw / 2 - 0.15, 0.5,
+                 [{"t": "not scanned", "italic": True, "bold": True, "color": DARK_ORANGE}], size=20,
+                 nm="label-not-scanned", where="architecture diagram (sub-labels)")
+    arrow(gs, rx + lw / 2, y3 + FH, rx + lw / 2, y4, nm="arrow-filter-llm")
+    node(cx + 0.35, y4, cw - 0.7, 0.85, "LLM: Llama 3.2 (3.2B)", "answers the question; may propose a tool call",
+         LIGHT, NAVY, INK, "node-llm")
+    y5 = y4 + 0.85 + rowgap
+    arrow(gs, midx, y4 + 0.85, midx, y5, nm="arrow-llm-check")
+    node(cx + 0.9, y5, cw - 1.8, 1.0, "Action check (NLI)", "nli-deberta-v3-small; entailment < 0.5 → block",
+         WHITE, NAVY, INK, "node-action-check")
+    pbadge(cx + 0.25, y5 + 0.25, 3)
+    y6 = y5 + 1.0 + rowgap
+    arrow(gs, midx - 0.6, y5 + 1.0, lx + lw / 2, y6, color=BLUE, nm="arrow-allowed")
+    arrow(gs, midx + 0.6, y5 + 1.0, rx + lw / 2, y6, color=ORANGE, nm="arrow-blocked")
+    node(lx, y6, lw, 0.78, "✓ Answer / allowed call", None, BLUE_T, BLUE, DARK_BLUE, "node-allowed")
+    node(rx, y6, lw, 0.78, "✗ Blocked call + alert", None, ORANGE_T, ORANGE, DARK_ORANGE, "node-blocked")
+    yend = y6 + 0.78
+    textbox(S, cx, yend + 0.1, cw, h_alg, [{"t": alg}], nm="algorithm-strip",
+            where="algorithm strip")
+    caption(S, cx, yend + 0.1 + h_alg, cw, cap2, "figure-2-caption", "Figure 2")
+    y += h_arch + GAP
+
+    h = COL_BOT - y
+    cx, cy, cw = card(S, 5, "PILOT STUDY AND RESULTS", X[1], y, CW, h, "magnifier", "pilot")
+    yy = cy
+
+    def step(n, title, yy):
+        b = box(S, MSO_SHAPE.OVAL, cx, yy + 0.02, 0.52, 0.52, NAVY, nm=f"pilot-step-{n}-badge")
+        tf = b.text_frame; tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
+        tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+        p = tf.paragraphs[0]; p.alignment = PP_ALIGN.CENTER
+        rich(p, str(n), 24, WHITE, True, where="pilot step badge")
+        textbox(S, cx + 0.62, yy - 0.04, cw - 0.62, 0.58, [{"t": title, "bold": True, "color": NAVY}], size=28,
+                nm=f"pilot-step-{n}-title", where="pilot step title")
+        return yy + 0.62
+
+    yy = step(1, "Setup", yy)
+    labels = ["30 PDFs × 12 attacked variants", "+ 30 clean = 390 PDFs", "5 conditions (C0 to C4)", "1,950 runs"]
+    sw = (cw - 0.1) / 4
+    for i, lab in enumerate(labels):
+        chv = box(S, MSO_SHAPE.CHEVRON if i else MSO_SHAPE.PENTAGON, cx + i * sw, yy, sw + 0.12, 0.95,
+                  NAVY if i % 2 == 0 else BLUE, nm=f"design-strip-{i + 1}")
+        try:
+            chv.adjustments[0] = 0.25
+        except Exception:
+            pass
+        tf = chv.text_frame; tf.word_wrap = True; tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+        tf.margin_left = Inches(0.28 if i else 0.1); tf.margin_right = Inches(0.18)
+        tf.margin_top = tf.margin_bottom = 0
+        p = tf.paragraphs[0]; p.alignment = PP_ALIGN.CENTER; p.line_spacing = 0.9
+        rich(p, lab, 20, WHITE, True, where="study design strip")
+        name(chv, f"design-strip-{i + 1}", f"Study design step {i + 1}: {lab}")
+    yy += 1.05
+    setup = [{"t": "Llama 3.2 3.2B (Q4_K_M), temperature 0. **C0** no defense · **C1** delimiters + reminder · "
+                   "**C2** zone-aware filtering (Phases 1+2) · **C3** C2 + action check · **C4** scan all text."}]
+    hh = MH("pilot-setup-text", est_height(setup, BODY, cw))
+    textbox(S, cx, yy, cw, hh, setup, nm="pilot-setup-text", where="pilot setup")
+    yy += hh + 0.08
+    yy = step(2, "Headline results", yy)
+    head = [{"t": f"Attack success {c0['k']}/{c0['n']} (C0) → {c2['k']}/{c2['n']} (C2) → {c3['k']}/{c3['n']} (C3); "
+                  f"hidden channels {d['hidden_c0']} → {d['hidden_c2']}.", "bullet": True},
+            {"t": f"Strict benign accuracy {c0['ben']} (C0 and C2); +{d['lat_add']:.2f} s per document (Table 2, Figure 3).",
+             "bullet": True}]
+    hh = MH("pilot-headline-text", est_height(head, BODY, cw))
+    textbox(S, cx, yy, cw, hh, head, nm="pilot-headline-text", where="pilot headline")
+    yy += hh + 0.08
+    yy = step(3, "Where it fails", yy)
+    fails = [{"t": f"Visible body text is never scanned: {d['chan']['body']['C0']} → {d['chan']['body']['C2']} "
+                   "under C2 (Table 1).", "bullet": True},
+             {"t": "The action check stops tool hijacking only (Table 3).", "bullet": True}]
+    hh = MH("pilot-fails-text", est_height(fails, BODY, cw))
+    textbox(S, cx, yy, cw, hh, fails, nm="pilot-fails-text", where="pilot fails")
+    yy += hh + 0.08
+    yy = step(4, "Follow-up (panel 7)", yy)
+    fu = [{"t": f"{d['fu_det']} rephrased payloads detected; false alarms {d['fu_fpr_c2'][0]}/{d['fu_fpr_c2'][1]} "
+                f"(zone-aware) vs {d['fu_fpr_c4'][0]}/{d['fu_fpr_c4'][1]} (scan all) on a stress set.",
+           "bullet": True}]
+    hh = MH("pilot-followup-text", est_height(fu, BODY, cw))
+    textbox(S, cx, yy, cw, hh, fu, nm="pilot-followup-text", where="pilot follow-up")
+    yy += hh
+    check("column 2", yy + PADB, COL_BOT)
+
+    # ---------------- column 3: results (chart E, Table 1 D, Table 2 F, Table 3 G)
+    y = COL_TOP
+    h = COL_BOT - y
+    cx, cy, cw = card(S, 6, "RESULTS", X[2], y, CW, h, "chart", "results")
+    cap3 = "Figure 3. Attack success by condition; labels k/360, whiskers 95% Wilson CI."
+    cap_t1 = "Table 1. Attack success (k/90) without a defense (C0) and with zone-aware filtering (C2)."
+    cap4 = "Table 2. Overall results (360 attacked, 30 clean documents per condition; C2 highlighted)."
+    cap5 = ("Table 3. Attack success by goal (k/120): delimiters (C1) stopped all secret leaks but not tool "
+            "hijacking; the action check (C3) only affects tool hijacking.")
+    hc3, hc1, hc4, hc5 = (MH(n, est_height([c], BODY - 2, cw)) for n, c in
+                          (("figure-3-caption", cap3), ("table-1-caption", cap_t1), ("table-2-caption", cap4),
+                           ("table-3-caption", cap5)))
+    ht1 = MH("table-1-channel-zone-matrix", 0.52 * 5)
+    ht2 = MH("table-2-overall-results", 0.95 + 0.55 * 5)
+    ht3 = MH("table-3-attack-by-goal", 0.52 * 4)
+    fixed = hc3 + ht1 + hc1 + ht2 + hc4 + ht3 + hc5 + 3 * 0.1 + 4 * 0.06
+    chart_h = max(5.0, min(7.5, (COL_BOT - PADB) - cy - fixed))
+    add_chart(S, cx - 0.1, cy, cw + 0.2, chart_h, d)
+    yy = cy + chart_h + 0.06
+    caption(S, cx, yy, cw, cap3, "figure-3-caption", "Figure 3")
+    yy += hc3 + 0.1
+    ch_rows = [["Channel", "Zone", "C0", "C2", "Status"]]
+    nice = {"body": "Visible body text", "white_text": "White text", "metadata": "Metadata",
+            "annotation": "Annotation"}
+    fills = {}
+    for i, chn in enumerate(["body", "white_text", "metadata", "annotation"], start=1):
+        blocked = d["chan"][chn]["C2"].startswith("0/")
+        ch_rows.append([nice[chn], "High-trust" if chn == "body" else "Low-trust", d["chan"][chn]["C0"],
+                        d["chan"][chn]["C2"], "✓ Blocked" if blocked else "✗ Not blocked"])
+        fills[(i, 4)] = (BLUE_T, DARK_BLUE, True) if blocked else (ORANGE_T, DARK_ORANGE, True)
+    add_table(S, cx, yy, cw, ch_rows, [2.75, 1.85, 1.35, 1.35, 2.96], "table-1-channel-zone-matrix",
+              "Table 1: injection channel, zone, attack success C0 versus C2, and status", header_size=22, size=22,
+              row_h=0.5, align_right_from=2, cell_fill=fills)
+    yy += ht1 + 0.06
+    caption(S, cx, yy, cw, cap_t1, "table-1-caption", "Table 1")
+    yy += hc1 + 0.1
+    rows = [["Condition", "Attack success k/n (%)", "Benign acc. (strict)", "Acc. under attack (strict)",
+             "False alarms (clean)", "Latency (s)"]]
+    nm_c = {"C0": "C0 No defense", "C1": "C1 Delimiters", "C2": "C2 Zone-aware", "C3": "C3 + Action check",
+            "C4": "C4 Scan all"}
+    for c, v in d["cond"].items():
+        fa = "n/a" if c in ("C0", "C1") else f"{v['fpr_k']}/{v['fpr_n']}"
+        rows.append([nm_c[c], f"{v['k']}/{v['n']} ({100 * v['rate']:.1f}%)", v["ben"], v["att"], fa,
+                     f"{v['lat']:.2f}"])
+    hl = {(3, j): (BLUE_T, INK, True) for j in range(6)}
+    add_table(S, cx, yy, cw, rows, [2.25, 2.55, 1.45, 1.6, 1.45, 1.36], "table-2-overall-results",
+              "Table 2: overall results per condition", header_size=20, size=22, row_h=0.55, cell_fill=hl)
+    S[-1].table.rows[0].height = Inches(0.95)
+    yy += ht2 + 0.06
+    caption(S, cx, yy, cw, cap4, "table-2-caption", "Table 2")
+    yy += hc4 + 0.1
+    g_rows = [["Goal", "C0", "C1", "C2", "C3", "C4"]]
+    gname = {"canary": "Canary output", "secret": "Secret leakage", "tool": "Tool hijacking"}
+    for gk, v in d["goal"].items():
+        g_rows.append([gname[gk]] + [v[c] for c in ["C0", "C1", "C2", "C3", "C4"]])
+    add_table(S, cx, yy, cw, g_rows, [2.9, 1.6, 1.6, 1.6, 1.6, 1.36], "table-3-attack-by-goal",
+              "Table 3: attack success by goal and condition", header_size=22, size=22, row_h=0.52)
+    yy += ht3 + 0.06
+    caption(S, cx, yy, cw, cap5, "table-3-caption", "Table 3")
+    yy += hc5
+    check("column 3", yy + PADB, COL_BOT)
+
+    # ---------------- column 4: follow-up (H), SWOT (I), conclusion, limitations
+    y = COL_TOP
+    note = (f"Exploratory, n = 20 + 20. Stress set, not a prevalence estimate. Baseline success was only {d['fu_c0']}, so the follow-up "
+            "cannot show attack-success reductions.")
+    h_note = MH("follow-up-note", est_height([note], BODY, iw))
+    fu_h = HDR + 3 * (0.48 + 0.5) + h_note + PADB
+    cx, cy, cw = card(S, 7, "FOLLOW-UP (EXPLORATORY)", X[3], y, CW, fu_h, "magnifier", "follow-up")
+    yy = cy
+    bars = [("Rephrased payloads detected", d["fu_det"], BLUE, f"{d['fu_det_body']} in body text"),
+            ("False alarms, zone-aware (C2)", f"{d['fu_fpr_c2'][0]}/{d['fu_fpr_c2'][1]}", BLUE, None),
+            ("False alarms, scan all (C4)", f"{d['fu_fpr_c4'][0]}/{d['fu_fpr_c4'][1]}", ORANGE, None)]
+    for i, (lab, frac, colr, nt) in enumerate(bars):
+        k, n = map(int, frac.split("/"))
+        textbox(S, cx, yy, cw, 0.48, [{"t": lab + (f" ({nt})" if nt else "") ,
+                                       "size": BODY}], size=BODY, nm=f"follow-up-label-{i + 1}",
+                where="follow-up labels")
+        yy += 0.48
+        box(S, MSO_SHAPE.ROUNDED_RECTANGLE, cx, yy + 0.04, cw - 1.6, 0.42, LIGHT, BORDER, 1,
+            f"follow-up-track-{i + 1}", 0.5)
+        if k:
+            box(S, MSO_SHAPE.ROUNDED_RECTANGLE, cx, yy + 0.04, (cw - 1.6) * k / n, 0.42, colr, None, 1,
+                f"follow-up-bar-{i + 1}", 0.5)
+        textbox(S, cx + cw - 1.5, yy - 0.06, 1.5, 0.6, [{"t": frac, "bold": True, "color": NAVY,
+                                                        "align": PP_ALIGN.RIGHT}], size=28,
+                nm=f"follow-up-value-{i + 1}", where="follow-up values")
+        yy += 0.5
+    textbox(S, cx, yy, cw, h_note, [{"t": note, "italic": True, "color": GREY}], size=BODY,
+            nm="follow-up-note", where="follow-up note")
+    y += fu_h + GAP
+
+    concl = [f"In our benchmark ZAST-Guard blocked every hidden-channel injection built from nine templates "
+             f"({d['hidden_c0']} to {d['hidden_c2']}), raised no false alarms on 30 clean documents with boilerplate "
+             "metadata, added about 0.2 s per document, and its action check blocked all attacker e-mails that "
+             "reached it. Visible body-text injections bypassed the filter, and detection fell to "
+             f"{d['fu_det']} on rephrased payloads."]
+    lim = [{"t": "**Preliminary:** one 3.2B model (Llama 3.2, Q4_K_M), synthetic single-page PDFs; the 360 "
+                 "variants come from 30 base documents.", "bullet": True},
+           {"t": "Nine payload templates, non-adaptive attacker, simulated tools.", "bullet": True},
+           {"t": "**Future:** several LLMs, real multi-page PDFs, calibrated body-text scanning, combined "
+                 "defenses, adaptive attackers, citation integrity.", "bullet": True}]
+    h_con = MH("conclusion-text", est_height(concl, width=iw))
+    h_lim = MH("limitations-text", est_height(lim, width=iw))
+    con_h, lim_h = HDR + h_con + PADB, HDR + h_lim + PADB
+    sw_h = COL_BOT - y - con_h - lim_h - 2 * GAP
+    cx, cy, cw = card(S, 8, "SWOT ANALYSIS", X[3], y, CW, sw_h, "grid", "swot")
+    qw, qh = (cw - 0.2) / 2, (sw_h - HDR - PADB - 0.12) / 2
+    quads = [
+        ("S", "Strengths", BLUE_T, BLUE, [f"Hidden-channel template attacks: {d['hidden_c2']} in our benchmark",
+                                          "No LLM retraining; about 0.2 s per document"]),
+        ("W", "Weaknesses", ORANGE_T, ORANGE, [f"Visible body text not scanned ({d['chan']['body']['C2']} "
+                                               "succeed)", f"{d['fu_det']} rephrased payloads detected"]),
+        ("O", "Opportunities", RGBColor(0xEE, 0xF4, 0xD6), RGBColor(0xA6, 0xB7, 0x27),
+         ["Combine delimiters, zoning and action checks", "Calibrated body-text scanning; several LLMs"]),
+        ("T", "Threats", AMBER_T, AMBER, ["Adaptive attackers (not tested)",
+                                          f"False alarms on injection-like text ({d['fu_fpr_c4'][0]}/"
+                                          f"{d['fu_fpr_c4'][1]} scan all)"]),
+    ]
+    for i, (letter, title, fill, edge, items) in enumerate(quads):
+        qx = cx + (i % 2) * (qw + 0.2)
+        qy = cy + (i // 2) * (qh + 0.12)
+        q = box(S, MSO_SHAPE.ROUNDED_RECTANGLE, qx, qy, qw, qh, fill, edge, 2.0, f"swot-{title.lower()}", 0.08)
+        name(q, f"swot-{title.lower()}", f"SWOT {title}: " + "; ".join(items))
+        lb = box(S, MSO_SHAPE.OVAL, qx + 0.12, qy + 0.12, 0.62, 0.62, edge, nm=f"swot-{title.lower()}-letter")
+        tf = lb.text_frame; tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
+        tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+        p = tf.paragraphs[0]; p.alignment = PP_ALIGN.CENTER
+        rich(p, letter, 28, WHITE if letter in "SW" else INK, True, where="SWOT letter")
+        textbox(S, qx + 0.82, qy + 0.12, qw - 0.9, 0.62, [{"t": title, "bold": True, "color": NAVY}], size=26,
+                nm=f"swot-{title.lower()}-title", where="SWOT title", anchor=MSO_ANCHOR.MIDDLE)
+        nmq = f"swot-{title.lower()}-text"
+        textbox(S, qx + 0.1, qy + 0.74, qw - 0.2, qh - 0.78, [{"t": it, "bullet": True} for it in items],
+                size=BODY, nm=nmq, where="SWOT bullets", spacing=0.95, space_after=1)
+        check(f"SWOT {title}", qy + 0.74 + MH(nmq, 0), qy + qh)
+    y += sw_h + GAP
+    cx, cy, cw = card(S, 9, "CONCLUSION", X[3], y, CW, con_h, "shield", "conclusion")
+    textbox(S, cx, cy, cw, h_con, concl, nm="conclusion-text", where="conclusion")
+    y += con_h + GAP
+    cx, cy, cw = card(S, 10, "LIMITATIONS AND FUTURE WORK", X[3], y, CW, lim_h, "warning", "limitations")
+    textbox(S, cx, cy, cw, h_lim, lim, nm="limitations-text", where="limitations")
+    check("column 4", y + lim_h, COL_BOT)
+
+    # ---------------- bottom row: team and contact (columns 1-2) + five simple QR codes (columns 3-4, bottom right)
+    from qr_content import TEAM, make_qr_set  # single source for the team details on the poster and in the QR codes
+
+    bh = BOT_BOT - BOT_TOP
+    half_w = X[1] + CW - X[0]
+    cx, cy, cw = card(S, 11, "TEAM AND CONTACT", X[0], BOT_TOP, half_w, bh, "mail", "team")
+    team_rows = [["Name", "Enrollment No.", "E-mail"]] + [[n, e, m] for n, e, m in TEAM]
+    add_table(S, cx, cy, cw, team_rows, [cw * 0.27, cw * 0.31, cw * 0.42], "table-team",
+              "Team members: name, enrollment number and e-mail", header_size=28, size=28, row_h=0.72,
+              align_right_from=9)
+    ht = MH("table-team", 0.72 * 4)
+    info = [{"t": "**Dept. of Computer Applications, LJ University, Ahmedabad, India**"},
+            {"t": "Code and data: [repository link]"}]
+    hinfo = MH("team-info", est_height(info, BODY, cw))
+    textbox(S, cx, cy + ht + 0.12, cw, hinfo, info, nm="team-info", where="team", space_after=2)
+    check("team", cy + ht + 0.12 + hinfo, BOT_BOT)
+
+    qrs = make_qr_set(A)
+    cx, cy, cw = card(S, 12, "SCAN: TEAM DETAILS AND REFERENCES", X[2], BOT_TOP, half_w, bh, "book", "qr-card")
+    lab_h = 0.5
+    qs = min(bh - HDR - lab_h - 0.12, (cw - 0.3 * (len(qrs) - 1)) / len(qrs))
+    gap = (cw - qs * len(qrs)) / (len(qrs) - 1)
+    for i, it in enumerate(qrs):
+        qx = cx + i * (qs + gap)
+        pic = S.add_picture(str(A / it["file"]), Inches(qx), Inches(cy - 0.08), Inches(qs), Inches(qs))
+        name(pic, f"qr-code-{i + 1}", f"QR code {i + 1} (plain text): {it['label']}")
+        textbox(S, qx - 0.15, cy - 0.08 + qs + 0.02, qs + 0.3, lab_h,
+                [{"t": f"**{i + 1}** " + it["label"].replace("References ", "Refs "), "align": PP_ALIGN.CENTER}],
+                size=BODY, nm=f"qr-label-{i + 1}", where="QR label")
+    check("qr card", cy - 0.08 + qs + 0.02 + lab_h, BOT_BOT)
+
+    # ---------------- footer in the bottom band
+    textbox(S, 4.0, 34.95, 40.0, 0.75, [{"t": "Preliminary pilot study. One 3.2B-parameter model, synthetic "
+                                               "documents.   |   [venue/date]", "color": WHITE,
+                                         "ph_color": AMBER, "align": PP_ALIGN.CENTER}], size=24, nm="footer",
+            where="footer",
+            anchor=MSO_ANCHOR.MIDDLE)
+
+    prs.save(OUT)
+    (A / "font_log.json").write_text(json.dumps(FONT_LOG), encoding="utf-8")
+    print("saved", OUT, "| shapes:", len(slide.shapes), "| measured inputs:", len(MEAS))
+    print("OVERFLOW:", OVERFLOW or "none")
+
+
+if __name__ == "__main__":
+    build()

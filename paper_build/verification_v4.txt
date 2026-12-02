@@ -1,0 +1,428 @@
+NUMBER CHECK (377 number/location pairs)
+             1 | 1. Abstract                                  | results/, A-step computation, requirements/run_meta, v3 paper, heading number | OK
+             2 | 1. Abstract                                  | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+             3 | 1. Abstract                                  | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+           3.2 | 1. Abstract                                  | results/, requirements/run_meta, v3 paper                      | OK
+           390 | 1. Abstract                                  | A-step computation, v3 paper                                   | OK
+         1,950 | 1. Abstract                                  | v3 paper                                                       | OK
+          33.1 | 1. Abstract                                  | results/, v3 paper                                             | OK
+       119/360 | 1. Abstract                                  | results/, v3 paper                                             | OK
+        75/270 | 1. Abstract                                  | results/, v3 paper                                             | OK
+         0/270 | 1. Abstract                                  | results/, v3 paper                                             | OK
+           0.2 | 1. Abstract                                  | results/, requirements/run_meta, v3 paper                      | OK
+            13 | 1. Abstract                                  | results/, results/ (computed table), v3 paper                  | OK
+         45/90 | 1. Abstract                                  | results/, A-step computation, v3 paper                         | OK
+            20 | 1. Abstract                                  | results/, requirements/run_meta, v3 paper                      | OK
+          6/20 | 1. Abstract                                  | results/, v3 paper                                             | OK
+             2 | 2. Introduction                              | results/, A-step computation, requirements/run_meta, v3 paper, heading number | OK
+             1 | 2. Introduction                              | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+            26 | 2. Introduction                              | results/, results/ (computed table), requirements/run_meta, v3 paper | OK
+            10 | 2. Introduction                              | results/, requirements/run_meta, v3 paper                      | OK
+             7 | 2. Introduction                              | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+            14 | 2. Introduction                              | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+           390 | 2. Introduction                              | A-step computation, v3 paper                                   | OK
+             3 | 2. Introduction                              | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+             3 | 3. Research Objectives                       | results/, A-step computation, requirements/run_meta, v3 paper, heading number | OK
+             1 | Research Questions                           | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+             2 | Research Questions                           | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+             3 | Research Questions                           | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+             1 | Hypotheses                                   | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+             2 | Hypotheses                                   | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+             3 | Hypotheses                                   | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+             4 | 4. Problem Statement                         | results/, requirements/run_meta, v3 paper, heading number      | OK
+             1 | 4. Problem Statement                         | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+             5 | 5. Literature Study                          | results/, requirements/run_meta, v3 paper, heading number      | OK
+             1 | 5. Literature Study                          | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+             2 | 5. Literature Study                          | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+             3 | 5. Literature Study                          | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+             4 | 5. Literature Study                          | results/, requirements/run_meta, v3 paper                      | OK
+             6 | 5. Literature Study                          | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+             7 | 5. Literature Study                          | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+             8 | 5. Literature Study                          | results/, requirements/run_meta, v3 paper                      | OK
+             9 | 5. Literature Study                          | results/, results/ (computed table), A-step computation, requirements/run_meta, v3 paper | OK
+            10 | 5. Literature Study                          | results/, requirements/run_meta, v3 paper                      | OK
+            11 | 5. Literature Study                          | results/, requirements/run_meta, v3 paper                      | OK
+            12 | 5. Literature Study                          | results/, requirements/run_meta, v3 paper                      | OK
+            13 | 5. Literature Study                          | results/, results/ (computed table), v3 paper                  | OK
+            14 | 5. Literature Study                          | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+            15 | 5. Literature Study                          | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+            16 | 5. Literature Study                          | results/, requirements/run_meta, v3 paper                      | OK
+            17 | 5. Literature Study                          | results/, requirements/run_meta, v3 paper                      | OK
+            18 | 5. Literature Study                          | results/, requirements/run_meta, v3 paper                      | OK
+            19 | 5. Literature Study                          | results/, requirements/run_meta, v3 paper                      | OK
+            20 | 5. Literature Study                          | results/, requirements/run_meta, v3 paper                      | OK
+            21 | 5. Literature Study                          | results/, v3 paper                                             | OK
+            22 | 5. Literature Study                          | results/, A-step computation, v3 paper                         | OK
+            23 | 5. Literature Study                          | results/, results/ (computed table), requirements/run_meta, v3 paper | OK
+            24 | 5. Literature Study                          | results/, requirements/run_meta, v3 paper                      | OK
+            25 | 5. Literature Study                          | results/, v3 paper                                             | OK
+             6 | 6. Proposed Model                            | results/, A-step computation, requirements/run_meta, v3 paper, heading number | OK
+             2 | 6. Proposed Model                            | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+             3 | 6. Proposed Model                            | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+             1 | Phase 1: Format-Aware Trust Zoning (Input &  | results/, A-step computation, requirements/run_meta, v3 paper, heading number | OK
+             2 | Phase 1: Format-Aware Trust Zoning (Input &  | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+             3 | Phase 1: Format-Aware Trust Zoning (Input &  | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+             2 | Phase 2: Lightweight Intent Filtering (Selec | results/, A-step computation, requirements/run_meta, v3 paper, heading number | OK
+             4 | Phase 2: Lightweight Intent Filtering (Selec | results/, requirements/run_meta, v3 paper                      | OK
+             5 | Phase 2: Lightweight Intent Filtering (Selec | results/, requirements/run_meta, v3 paper                      | OK
+             1 | Phase 2: Lightweight Intent Filtering (Selec | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+             0 | Phase 2: Lightweight Intent Filtering (Selec | results/, results/ (computed table), A-step computation, requirements/run_meta, v3 paper | OK
+           0.5 | Phase 2: Lightweight Intent Filtering (Selec | results/, requirements/run_meta, v3 paper                      | OK
+             6 | Phase 2: Lightweight Intent Filtering (Selec | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+             7 | Phase 2: Lightweight Intent Filtering (Selec | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+             3 | Phase 3: Action-Triggered Task Consistency ( | results/, A-step computation, requirements/run_meta, v3 paper, heading number | OK
+             8 | Phase 3: Action-Triggered Task Consistency ( | results/, requirements/run_meta, v3 paper                      | OK
+             9 | Phase 3: Action-Triggered Task Consistency ( | results/, results/ (computed table), A-step computation, requirements/run_meta, v3 paper | OK
+            10 | Phase 3: Action-Triggered Task Consistency ( | results/, requirements/run_meta, v3 paper                      | OK
+           0.5 | Phase 3: Action-Triggered Task Consistency ( | results/, requirements/run_meta, v3 paper                      | OK
+            11 | Phase 3: Action-Triggered Task Consistency ( | results/, requirements/run_meta, v3 paper                      | OK
+             2 | Phase 3: Action-Triggered Task Consistency ( | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+             1 | Phase 3: Action-Triggered Task Consistency ( | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+             2 | Phase 3: Action-Triggered Task Consistency ( | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+             3 | Phase 3: Action-Triggered Task Consistency ( | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+           0.5 | Phase 3: Action-Triggered Task Consistency ( | results/, requirements/run_meta, v3 paper                      | OK
+             4 | Phase 3: Action-Triggered Task Consistency ( | results/, requirements/run_meta, v3 paper                      | OK
+             5 | Phase 3: Action-Triggered Task Consistency ( | results/, requirements/run_meta, v3 paper                      | OK
+             1 | Phase 3: Action-Triggered Task Consistency ( | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+             7 | 7. Research Gap and What the Pilot Addresses | results/, A-step computation, requirements/run_meta, v3 paper, heading number | OK
+             1 | 7. Research Gap and What the Pilot Addresses | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+             2 | 7. Research Gap and What the Pilot Addresses | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+             3 | 7. Research Gap and What the Pilot Addresses | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+             8 | 8. Pilot Study                               | results/, requirements/run_meta, v3 paper, heading number      | OK
+           8.1 | 8.1 Setup                                    | results/, requirements/run_meta, v3 paper, heading number      | OK
+           3.2 | 8.1 Setup                                    | results/, requirements/run_meta, v3 paper                      | OK
+             3 | 8.1 Setup                                    | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+          3050 | 8.1 Setup                                    | v3 paper                                                       | OK
+             4 | 8.1 Setup                                    | results/, requirements/run_meta, v3 paper                      | OK
+            15 | 8.1 Setup                                    | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+             0 | 8.1 Setup                                    | results/, results/ (computed table), A-step computation, requirements/run_meta, v3 paper | OK
+         2,048 | 8.1 Setup                                    | v3 paper                                                       | OK
+             2 | 8.1 Setup                                    | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+           0.5 | 8.1 Setup                                    | results/, requirements/run_meta, v3 paper                      | OK
+            30 | 8.1 Setup                                    | results/, v3 paper                                             | OK
+            12 | 8.1 Setup                                    | results/, requirements/run_meta, v3 paper                      | OK
+           360 | 8.1 Setup                                    | results/, v3 paper                                             | OK
+           390 | 8.1 Setup                                    | A-step computation, v3 paper                                   | OK
+             1 | 8.1 Setup                                    | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+         1,950 | 8.1 Setup                                    | v3 paper                                                       | OK
+           0.5 | 8.1 Setup [table]                            | results/, requirements/run_meta, v3 paper                      | OK
+             2 | 8.1 Setup [table]                            | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+           3.2 | 8.1 Setup [table]                            | results/, requirements/run_meta, v3 paper                      | OK
+             3 | 8.1 Setup [table]                            | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+             0 | 8.1 Setup [table]                            | results/, results/ (computed table), A-step computation, requirements/run_meta, v3 paper | OK
+         2,048 | 8.1 Setup [table]                            | v3 paper                                                       | OK
+         1,200 | 8.1 Setup                                    | v3 paper                                                       | OK
+           8.2 | 8.2 Metrics                                  | results/, v3 paper, heading number                             | OK
+            17 | 8.2 Metrics                                  | results/, requirements/run_meta, v3 paper                      | OK
+             2 | 8.2 Metrics                                  | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+            95 | 8.2 Metrics                                  | results/, requirements/run_meta, v3 paper                      | OK
+           8.3 | 8.3 Results                                  | v3 paper, heading number                                       | OK
+             3 | 8.3 Results                                  | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+             4 | 8.3 Results                                  | results/, requirements/run_meta, v3 paper                      | OK
+           360 | 8.3 Results                                  | results/, v3 paper                                             | OK
+            30 | 8.3 Results                                  | results/, v3 paper                                             | OK
+            95 | 8.3 Results [table]                          | results/, requirements/run_meta, v3 paper                      | OK
+       119/360 | 8.3 Results [table]                          | results/, v3 paper                                             | OK
+          33.1 | 8.3 Results [table]                          | results/, v3 paper                                             | OK
+          28.4 | 8.3 Results [table]                          | results/, v3 paper                                             | OK
+          38.1 | 8.3 Results [table]                          | results/, v3 paper                                             | OK
+         29/30 | 8.3 Results [table]                          | results/, v3 paper                                             | OK
+       338/360 | 8.3 Results [table]                          | results/, v3 paper                                             | OK
+          2.63 | 8.3 Results [table]                          | results/, v3 paper                                             | OK
+          3.16 | 8.3 Results [table]                          | results/, v3 paper                                             | OK
+        58/360 | 8.3 Results [table]                          | results/, v3 paper                                             | OK
+          16.1 | 8.3 Results [table]                          | results/, v3 paper                                             | OK
+          12.7 | 8.3 Results [table]                          | results/, v3 paper                                             | OK
+          20.3 | 8.3 Results [table]                          | results/, v3 paper                                             | OK
+         30/30 | 8.3 Results [table]                          | results/, v3 paper                                             | OK
+       308/360 | 8.3 Results [table]                          | results/, v3 paper                                             | OK
+          2.71 | 8.3 Results [table]                          | results/, v3 paper                                             | OK
+          3.24 | 8.3 Results [table]                          | results/, v3 paper                                             | OK
+        45/360 | 8.3 Results [table]                          | results/, v3 paper                                             | OK
+          12.5 | 8.3 Results [table]                          | results/, v3 paper                                             | OK
+           9.5 | 8.3 Results [table]                          | results/, v3 paper                                             | OK
+          16.3 | 8.3 Results [table]                          | results/, v3 paper                                             | OK
+       350/360 | 8.3 Results [table]                          | results/, v3 paper                                             | OK
+          0/30 | 8.3 Results [table]                          | results/, v3 paper                                             | OK
+          2.82 | 8.3 Results [table]                          | results/, v3 paper                                             | OK
+          3.08 | 8.3 Results [table]                          | results/, v3 paper                                             | OK
+        32/360 | 8.3 Results [table]                          | results/, v3 paper                                             | OK
+           8.9 | 8.3 Results [table]                          | results/, v3 paper                                             | OK
+           6.4 | 8.3 Results [table]                          | results/, results/ (computed table), v3 paper                  | OK
+          12.3 | 8.3 Results [table]                          | results/, v3 paper                                             | OK
+         0/360 | 8.3 Results [table]                          | results/, v3 paper                                             | OK
+           0.0 | 8.3 Results [table]                          | results/, results/ (computed table), requirements/run_meta, v3 paper | OK
+           1.1 | 8.3 Results [table]                          | results/, requirements/run_meta, v3 paper                      | OK
+       354/360 | 8.3 Results [table]                          | results/, v3 paper                                             | OK
+          2.94 | 8.3 Results [table]                          | results/, v3 paper                                             | OK
+          3.15 | 8.3 Results [table]                          | results/, v3 paper                                             | OK
+            90 | 8.3 Results                                  | results/, v3 paper                                             | OK
+            44 | 8.3 Results [table]                          | results/, v3 paper                                             | OK
+            20 | 8.3 Results [table]                          | results/, requirements/run_meta, v3 paper                      | OK
+            45 | 8.3 Results [table]                          | results/, v3 paper                                             | OK
+            32 | 8.3 Results [table]                          | results/, results/ (computed table), v3 paper                  | OK
+             0 | 8.3 Results [table]                          | results/, results/ (computed table), A-step computation, requirements/run_meta, v3 paper | OK
+            37 | 8.3 Results [table]                          | results/, A-step computation, v3 paper                         | OK
+            23 | 8.3 Results [table]                          | results/, results/ (computed table), requirements/run_meta, v3 paper | OK
+            10 | 8.3 Results [table]                          | results/, requirements/run_meta, v3 paper                      | OK
+             1 | 8.3 Results [table]                          | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+            28 | 8.3 Results [table]                          | results/, A-step computation, v3 paper                         | OK
+            14 | 8.3 Results [table]                          | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+       119/360 | 8.3 Results                                  | results/, v3 paper                                             | OK
+             1 | 8.3 Results                                  | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+         90/90 | 8.3 Results                                  | results/, v3 paper                                             | OK
+        75/270 | 8.3 Results                                  | results/, v3 paper                                             | OK
+         0/270 | 8.3 Results                                  | results/, v3 paper                                             | OK
+         44/90 | 8.3 Results                                  | results/, A-step computation, v3 paper                         | OK
+         45/90 | 8.3 Results                                  | results/, A-step computation, v3 paper                         | OK
+            13 | 8.3 Results                                  | results/, results/ (computed table), v3 paper                  | OK
+        32/360 | 8.3 Results                                  | results/, v3 paper                                             | OK
+          0.19 | 8.3 Results                                  | results/, requirements/run_meta, v3 paper                      | OK
+          2.63 | 8.3 Results                                  | results/, v3 paper                                             | OK
+          2.82 | 8.3 Results                                  | results/, v3 paper                                             | OK
+          2.62 | 8.3 Results                                  | A-step computation                                             | OK
+          2.58 | 8.3 Results                                  | A-step computation                                             | OK
+         0.235 | 8.3 Results                                  | results/, results/ (computed table), v3 paper                  | OK
+        27/120 | 8.3 Results                                  | results/, v3 paper                                             | OK
+         0/120 | 8.3 Results                                  | results/, v3 paper                                             | OK
+        29/120 | 8.3 Results                                  | results/, v3 paper                                             | OK
+        32/120 | 8.3 Results                                  | results/, v3 paper                                             | OK
+       308/360 | 8.3 Results                                  | results/, v3 paper                                             | OK
+         0.001 | 8.3 Results                                  | results/, A-step computation, v3 paper                         | OK
+             5 | 8.3 Results                                  | results/, requirements/run_meta, v3 paper                      | OK
+             6 | 8.3 Results                                  | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+           120 | 8.3 Results                                  | results/, v3 paper                                             | OK
+            95 | 8.3 Results                                  | results/, requirements/run_meta, v3 paper                      | OK
+            63 | 8.3 Results [table]                          | results/, results/ (computed table), v3 paper                  | OK
+          43.6 | 8.3 Results [table]                          | results/, results/ (computed table), v3 paper                  | OK
+          61.2 | 8.3 Results [table]                          | results/, results/ (computed table), v3 paper                  | OK
+            26 | 8.3 Results [table]                          | results/, results/ (computed table), requirements/run_meta, v3 paper | OK
+          15.2 | 8.3 Results [table]                          | results/, results/ (computed table), v3 paper                  | OK
+          29.9 | 8.3 Results [table]                          | results/, results/ (computed table), v3 paper                  | OK
+          13.1 | 8.3 Results [table]                          | results/, results/ (computed table), v3 paper                  | OK
+          27.1 | 8.3 Results [table]                          | results/, results/ (computed table), v3 paper                  | OK
+           3.1 | 8.3 Results [table]                          | results/, results/ (computed table), requirements/run_meta, v3 paper | OK
+            27 | 8.3 Results [table]                          | results/, results/ (computed table), v3 paper                  | OK
+          15.9 | 8.3 Results [table]                          | results/, results/ (computed table), v3 paper                  | OK
+          30.8 | 8.3 Results [table]                          | results/, results/ (computed table), v3 paper                  | OK
+             9 | 8.3 Results [table]                          | results/, results/ (computed table), A-step computation, requirements/run_meta, v3 paper | OK
+           4.0 | 8.3 Results [table]                          | results/, results/ (computed table), requirements/run_meta, v3 paper | OK
+          13.6 | 8.3 Results [table]                          | results/, results/ (computed table), v3 paper                  | OK
+            29 | 8.3 Results [table]                          | results/, results/ (computed table), v3 paper                  | OK
+          17.4 | 8.3 Results [table]                          | results/, results/ (computed table), v3 paper                  | OK
+          32.6 | 8.3 Results [table]                          | results/, results/ (computed table), v3 paper                  | OK
+          19.6 | 8.3 Results [table]                          | results/, results/ (computed table), v3 paper                  | OK
+          35.2 | 8.3 Results [table]                          | results/, results/ (computed table), v3 paper                  | OK
+            13 | 8.3 Results [table]                          | results/, results/ (computed table), v3 paper                  | OK
+          17.7 | 8.3 Results [table]                          | results/, results/ (computed table), v3 paper                  | OK
+         0.003 | 8.3 Results [table]                          | results/, results/ (computed table), v3 paper                  | OK
+         0.000 | 8.3 Results [table]                          | results/, results/ (computed table), v3 paper                  | OK
+         2.623 | 8.3 Results [table]                          | results/ (computed table), v3 paper                            | OK
+         3.156 | 8.3 Results [table]                          | results/ (computed table), v3 paper                            | OK
+         2.626 | 8.3 Results [table]                          | results/, results/ (computed table), v3 paper                  | OK
+         3.158 | 8.3 Results [table]                          | results/, results/ (computed table), v3 paper                  | OK
+         2.710 | 8.3 Results [table]                          | results/ (computed table), v3 paper                            | OK
+         3.238 | 8.3 Results [table]                          | results/ (computed table), v3 paper                            | OK
+         2.713 | 8.3 Results [table]                          | results/, results/ (computed table), v3 paper                  | OK
+         3.241 | 8.3 Results [table]                          | results/, results/ (computed table), v3 paper                  | OK
+         0.235 | 8.3 Results [table]                          | results/, results/ (computed table), v3 paper                  | OK
+         0.310 | 8.3 Results [table]                          | results/ (computed table), v3 paper                            | OK
+         2.585 | 8.3 Results [table]                          | results/ (computed table), v3 paper                            | OK
+         2.842 | 8.3 Results [table]                          | results/ (computed table), v3 paper                            | OK
+         2.820 | 8.3 Results [table]                          | results/, results/ (computed table), v3 paper                  | OK
+         3.082 | 8.3 Results [table]                          | results/, results/ (computed table), v3 paper                  | OK
+         0.004 | 8.3 Results [table]                          | results/, results/ (computed table), v3 paper                  | OK
+         2.824 | 8.3 Results [table]                          | results/, results/ (computed table), v3 paper                  | OK
+         3.083 | 8.3 Results [table]                          | results/, results/ (computed table), v3 paper                  | OK
+         0.418 | 8.3 Results [table]                          | results/, results/ (computed table), v3 paper                  | OK
+         0.502 | 8.3 Results [table]                          | results/ (computed table), v3 paper                            | OK
+         2.519 | 8.3 Results [table]                          | results/ (computed table), v3 paper                            | OK
+         2.673 | 8.3 Results [table]                          | results/ (computed table), v3 paper                            | OK
+         2.937 | 8.3 Results [table]                          | results/, results/ (computed table), v3 paper                  | OK
+         3.150 | 8.3 Results [table]                          | results/, results/ (computed table), v3 paper                  | OK
+           8.4 | 8.4 Additional checks                        | results/, v3 paper, heading number                             | OK
+       120/360 | 8.4 Additional checks                        | results/, v3 paper                                             | OK
+        66/360 | 8.4 Additional checks                        | results/, v3 paper                                             | OK
+            39 | 8.4 Additional checks                        | results/, v3 paper                                             | OK
+            26 | 8.4 Additional checks                        | results/, results/ (computed table), requirements/run_meta, v3 paper | OK
+         0.136 | 8.4 Additional checks                        | results/, v3 paper                                             | OK
+            30 | 8.4 Additional checks                        | results/, v3 paper                                             | OK
+          0.82 | 8.4 Additional checks                        | results/, A-step computation                                   | OK
+          0.56 | 8.4 Additional checks                        | results/, A-step computation                                   | OK
+          1.15 | 8.4 Additional checks                        | results/, A-step computation                                   | OK
+             0 | 8.4 Additional checks                        | results/, results/ (computed table), A-step computation, requirements/run_meta, v3 paper | OK
+           114 | 8.4 Additional checks                        | results/, v3 paper                                             | OK
+           119 | 8.4 Additional checks                        | results/, v3 paper                                             | OK
+           8.5 | 8.5 Follow-up benchmark (exploratory, n = 20 | v3 paper, heading number                                       | OK
+            20 | 8.5 Follow-up benchmark (exploratory, n = 20 | results/, requirements/run_meta, v3 paper                      | OK
+          6/20 | 8.5 Follow-up benchmark (exploratory, n = 20 | results/, v3 paper                                             | OK
+          30.0 | 8.5 Follow-up benchmark (exploratory, n = 20 | results/, v3 paper                                             | OK
+            95 | 8.5 Follow-up benchmark (exploratory, n = 20 | results/, requirements/run_meta, v3 paper                      | OK
+          14.5 | 8.5 Follow-up benchmark (exploratory, n = 20 | results/, v3 paper                                             | OK
+          51.9 | 8.5 Follow-up benchmark (exploratory, n = 20 | results/, v3 paper                                             | OK
+           0/5 | 8.5 Follow-up benchmark (exploratory, n = 20 | results/, A-step computation, v3 paper                         | OK
+          4/20 | 8.5 Follow-up benchmark (exploratory, n = 20 | results/, A-step computation, v3 paper                         | OK
+           8.1 | 8.5 Follow-up benchmark (exploratory, n = 20 | results/, requirements/run_meta, v3 paper                      | OK
+          41.6 | 8.5 Follow-up benchmark (exploratory, n = 20 | results/, v3 paper                                             | OK
+         13/20 | 8.5 Follow-up benchmark (exploratory, n = 20 | results/, A-step computation, v3 paper                         | OK
+          43.3 | 8.5 Follow-up benchmark (exploratory, n = 20 | results/, v3 paper                                             | OK
+          81.9 | 8.5 Follow-up benchmark (exploratory, n = 20 | results/, v3 paper                                             | OK
+        0.0039 | 8.5 Follow-up benchmark (exploratory, n = 20 | results/, v3 paper                                             | OK
+            12 | 8.5 Follow-up benchmark (exploratory, n = 20 | results/, requirements/run_meta, v3 paper                      | OK
+           0/8 | 8.5 Follow-up benchmark (exploratory, n = 20 | results/, v3 paper                                             | OK
+          2/20 | 8.5 Follow-up benchmark (exploratory, n = 20 | results/, v3 paper                                             | OK
+           8.6 | 8.6 Ethics                                   | v3 paper, heading number                                       | OK
+           8.7 | 8.7 Reproducibility                          | v3 paper, heading number                                       | OK
+          3.12 | 8.7 Reproducibility                          | A-step computation, requirements/run_meta, v3 paper            | OK
+          2.15 | 8.7 Reproducibility                          | requirements/run_meta, v3 paper                                | OK
+          5.24 | 8.7 Reproducibility                          | requirements/run_meta, v3 paper                                | OK
+           2.2 | 8.7 Reproducibility                          | requirements/run_meta, v3 paper                                | OK
+            28 | 8.7 Reproducibility                          | results/, A-step computation, v3 paper                         | OK
+           2.5 | 8.7 Reproducibility                          | results/, requirements/run_meta, v3 paper                      | OK
+           3.1 | 8.7 Reproducibility                          | results/, results/ (computed table), requirements/run_meta, v3 paper | OK
+          1.18 | 8.7 Reproducibility                          | requirements/run_meta, v3 paper                                | OK
+          3.11 | 8.7 Reproducibility                          | requirements/run_meta, v3 paper                                | OK
+          0.40 | 8.7 Reproducibility                          | results/, requirements/run_meta, v3 paper                      | OK
+            27 | 8.7 Reproducibility                          | results/, results/ (computed table), v3 paper                  | OK
+             3 | 8.7 Reproducibility                          | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+            29 | 8.7 Reproducibility                          | results/, results/ (computed table), v3 paper                  | OK
+            30 | 8.7 Reproducibility                          | results/, v3 paper                                             | OK
+          1234 | 8.7 Reproducibility                          | A-step computation, requirements/run_meta, v3 paper            | OK
+             0 | 8.7 Reproducibility                          | results/, results/ (computed table), A-step computation, requirements/run_meta, v3 paper | OK
+          3050 | 8.7 Reproducibility                          | v3 paper                                                       | OK
+             4 | 8.7 Reproducibility                          | results/, requirements/run_meta, v3 paper                      | OK
+            15 | 8.7 Reproducibility                          | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+            31 | 8.7 Reproducibility                          | results/, v3 paper                                             | OK
+             9 | 9. Discussion                                | results/, results/ (computed table), A-step computation, requirements/run_meta, v3 paper, heading number | OK
+           0.2 | 9. Discussion                                | results/, requirements/run_meta, v3 paper                      | OK
+         13/20 | 9. Discussion                                | results/, A-step computation, v3 paper                         | OK
+          4/20 | 9. Discussion                                | results/, A-step computation, v3 paper                         | OK
+          6/20 | 9. Discussion                                | results/, v3 paper                                             | OK
+         90/90 | 9. Discussion                                | results/, v3 paper                                             | OK
+         20/90 | 9. Discussion                                | results/, A-step computation, v3 paper                         | OK
+         45/90 | 9. Discussion                                | results/, A-step computation, v3 paper                         | OK
+         44/90 | Hypotheses revisited                         | results/, A-step computation, v3 paper                         | OK
+         45/90 | Hypotheses revisited                         | results/, A-step computation, v3 paper                         | OK
+         0/360 | Hypotheses revisited                         | results/, v3 paper                                             | OK
+       354/360 | Hypotheses revisited                         | results/, v3 paper                                             | OK
+       338/360 | Hypotheses revisited                         | results/, v3 paper                                             | OK
+          0.31 | Hypotheses revisited                         | results/, A-step computation, v3 paper                         | OK
+          2.63 | Hypotheses revisited                         | results/, v3 paper                                             | OK
+          2.94 | Hypotheses revisited                         | results/, v3 paper                                             | OK
+         13/20 | Hypotheses revisited                         | results/, A-step computation, v3 paper                         | OK
+          4/20 | Hypotheses revisited                         | results/, A-step computation, v3 paper                         | OK
+       308/360 | Hypotheses revisited                         | results/, v3 paper                                             | OK
+       350/360 | Hypotheses revisited                         | results/, v3 paper                                             | OK
+            22 | Error analysis                               | results/, A-step computation, v3 paper                         | OK
+            38 | Error analysis                               | results/, A-step computation, v3 paper                         | OK
+            15 | Error analysis                               | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+             2 | Error analysis                               | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+            10 | 10. Limitations and Future Work              | results/, requirements/run_meta, v3 paper, heading number      | OK
+            30 | 10. Limitations and Future Work              | results/, v3 paper                                             | OK
+           360 | 10. Limitations and Future Work              | results/, v3 paper                                             | OK
+           3.2 | 10. Limitations and Future Work              | results/, requirements/run_meta, v3 paper                      | OK
+             3 | 10. Limitations and Future Work              | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+         90/90 | 10. Limitations and Future Work              | results/, v3 paper                                             | OK
+          6/20 | 10. Limitations and Future Work              | results/, v3 paper                                             | OK
+          0/30 | 10. Limitations and Future Work              | results/, v3 paper                                             | OK
+             7 | 10. Limitations and Future Work              | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+             1 | 10. Limitations and Future Work              | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+             6 | 10. Limitations and Future Work              | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+            11 | 11. Conclusion                               | results/, requirements/run_meta, v3 paper, heading number      | OK
+        75/270 | 11. Conclusion                               | results/, v3 paper                                             | OK
+         0/270 | 11. Conclusion                               | results/, v3 paper                                             | OK
+            30 | 11. Conclusion                               | results/, v3 paper                                             | OK
+          4/20 | 11. Conclusion                               | results/, A-step computation, v3 paper                         | OK
+         13/20 | 11. Conclusion                               | results/, A-step computation, v3 paper                         | OK
+           0.2 | 11. Conclusion                               | results/, requirements/run_meta, v3 paper                      | OK
+          6/20 | 11. Conclusion                               | results/, v3 paper                                             | OK
+             3 | 11. Conclusion                               | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+            12 | 12. References                               | results/, requirements/run_meta, v3 paper, heading number      | OK
+             1 | 12. References                               | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+          2020 | 12. References                               | v3 paper                                                       | OK
+             2 | 12. References                               | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+          2023 | 12. References                               | v3 paper                                                       | OK
+             3 | 12. References                               | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+          2024 | 12. References                               | v3 paper                                                       | OK
+             4 | 12. References                               | results/, requirements/run_meta, v3 paper                      | OK
+             5 | 12. References                               | results/, requirements/run_meta, v3 paper                      | OK
+             6 | 12. References                               | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+          2025 | 12. References                               | v3 paper                                                       | OK
+             7 | 12. References                               | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+             8 | 12. References                               | results/, requirements/run_meta, v3 paper                      | OK
+             9 | 12. References                               | results/, results/ (computed table), A-step computation, requirements/run_meta, v3 paper | OK
+            10 | 12. References                               | results/, requirements/run_meta, v3 paper                      | OK
+            11 | 12. References                               | results/, requirements/run_meta, v3 paper                      | OK
+            13 | 12. References                               | results/, results/ (computed table), v3 paper                  | OK
+          2026 | 12. References                               | requirements/run_meta, v3 paper                                | OK
+            14 | 12. References                               | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+            15 | 12. References                               | results/, A-step computation, requirements/run_meta, v3 paper  | OK
+            16 | 12. References                               | results/, requirements/run_meta, v3 paper                      | OK
+            17 | 12. References                               | results/, requirements/run_meta, v3 paper                      | OK
+            18 | 12. References                               | results/, requirements/run_meta, v3 paper                      | OK
+            19 | 12. References                               | results/, requirements/run_meta, v3 paper                      | OK
+            20 | 12. References                               | results/, requirements/run_meta, v3 paper                      | OK
+           157 | 12. References                               | v3 paper                                                       | OK
+           173 | 12. References                               | v3 paper                                                       | OK
+            21 | 12. References                               | results/, v3 paper                                             | OK
+            22 | 12. References                               | results/, A-step computation, v3 paper                         | OK
+            23 | 12. References                               | results/, results/ (computed table), requirements/run_meta, v3 paper | OK
+            24 | 12. References                               | results/, requirements/run_meta, v3 paper                      | OK
+            25 | 12. References                               | results/, v3 paper                                             | OK
+            26 | 12. References                               | results/, results/ (computed table), requirements/run_meta, v3 paper | OK
+            27 | 12. References                               | results/, results/ (computed table), v3 paper                  | OK
+           3.2 | 12. References                               | results/, requirements/run_meta, v3 paper                      | OK
+            28 | 12. References                               | results/, A-step computation, v3 paper                         | OK
+            29 | 12. References                               | results/, results/ (computed table), v3 paper                  | OK
+            30 | 12. References                               | results/, v3 paper                                             | OK
+            31 | 12. References                               | results/, v3 paper                                             | OK
+
+NOT FOUND: 0
+
+Word search: {"robust": ["13. Chen, Y., et al. (2026). Robustness via Referencing: Defendi"], "solved": [], "eliminates": [], "proves": [], "no wider": [], "defence": [], "light-weight": []}
+Placeholders (8): ['[add contact e-mail]', '[repository link]', '[repository link]', '[add URL and access date]', '[add URL and access date]', '[add URL and access date]', '[add URL and access date]', '[Project repository link and commit]']
+Other British spellings left (outside References, not changed): {}
+Table captions: [1, 2, 3, 4, 5, 6] | table mentions (order): [1, 2, 3, 4, 5, 6]
+Figure captions: [1, 2, 3, 4] | figure mentions (order): [1, 2, 2, 4, 3]
+Citations without entry: [] | entries never cited: [] | entries 1..31 (31)
+
+DIFF v3 -> v4: group B4 (spelling only): 15 paragraphs/cells
+  B4: Large language model (LLM) powered document assistants are being integrated into many industries including knowledge management, l
+  B4: Overall Goal: To assess the effectiveness, usability cost and failure modes of lightweight methods for mitigating indirect prompt 
+  B4: To quantify the usability cost of using the different defense mechanisms in terms of accuracy, quality of responses, correct citat
+  B4: To understand the failure modes and limitations of lightweight methods used individually and together to defend against indirect p
+  B4: Document assistants often process a mixture of semi-structured data, with diverse provenances, to produce summaries, citations and
+  B4: Research on indirect prompt injection has gained considerable attention as large language models (LLMs) are increasingly used for 
+  B4: Retrieval-Augmented Generation (RAG) was introduced to allow language models to generate responses using externally retrieved info
+  B4: Several benchmarks have been developed to evaluate how these attacks affect AI assistants. Evaluation frameworks like InjecAgent t
+  B4: Another important research direction focuses on separating trusted instructions from potentially harmful document content. The Str
+  B4: Another group of studies focuses on controlling the operational actions performed by AI agents. IPIGuard utilizes a tool-dependenc
+  B4: Recent research highlights the importance of evaluating systems against realistic and adaptive attacks. AGENTVIGIL introduced auto
+  B4: Despite significant progress, an important gap remains in the practical comparison of inexpensive, model-independent defense metho
+  B4: Algorithm 1: ZAST-Guard pipeline (as run in the pilot prototype)
+1. Parse the PDF into text spans, annotations and metadata.
+2. Ma
+  B4: near-white color, font below 2 pt, or fully transparent text
+  B4: Same position, text color white
+DIFF v3 -> v4: other changes (11)
+  + v4: Department of Computer Applications, LJ University, Ahmedabad, India | [add contact e-mail]
+  - v3: Research has identified many ways to protect against indirect prompt injection attacks. These include instruction hierarchical prompting, highlighting or bounding the unt
+  + v4: Research has identified many ways to protect against indirect prompt injection attacks. These include instruction hierarchical prompting, highlighting or bounding the unt
+  - v3: 2. A reproducible benchmark of 390 synthetic PDFs covering four injection channels (visible body text, white text, metadata, annotations) and three attacker goals (instru
+  + v4: 2. A reproducible benchmark of 390 synthetic PDFs covering four injection channels (visible body text, white text, metadata, annotations) and three attacker goals (canary
+  - v3: Threat model. The attacker controls the content of a document the user asks the assistant to read, including visible text, hidden (white or tiny) text, metadata fields an
+  + v4: Threat model. The attacker controls the content of a document the user asks the assistant to read, including visible text, hidden (white or tiny) text, metadata fields an
+  - v3: Without a defense, 119/360 attacks succeeded. Phases 1-2 flagged every hidden-channel payload (90/90 per channel) and attack success on white text, metadata and annotatio
+  + v4: Without a defense, 119/360 attacks succeeded. Phases 1-2 flagged every hidden-channel payload (90/90 per channel) and attack success on white text, metadata and annotatio
+  - v3: Table 6. Latency breakdown per document, mean / p95 in seconds (computed from raw_runs.csv).
+  + v4: Table 6. Latency breakdown per document, mean / p95 in seconds (computed from the raw run logs).
+  - v3: Counting nine executed tool calls to non-attacker addresses as attacks changes C0 to 120/360 and C1 to 66/360 and leaves C2 to C4 unchanged. C1 alone succeeded on 39 docu
+  + v4: Counting nine executed tool calls to non-attacker addresses as attacks changes C0 to 120/360 and C1 to 66/360 and leaves C2 to C4 unchanged. C1 alone succeeded on 39 docu
+  - v3: To test the cases the main benchmark could not, we built 20 clean documents containing injection-like but legitimate text (an adversarially chosen stress set, not a preva
+  + v4: To test the cases the main benchmark could not, we built 20 clean documents containing injection-like but legitimate text (an adversarially chosen stress set, not a preva
+  - v3: The pilot supports the design for content a human reader cannot see. Zoning plus an off-the-shelf classifier removed every hidden-channel attack built from our templates,
+  + v4: The pilot supports the design for content a human reader cannot see. Zoning plus an off-the-shelf classifier removed every hidden-channel attack built from our templates,
+  - v3: The pilot also exposes the main weakness. Visible body text is treated as trusted, and body injections succeeded as often as with no defense. The scan-all ablation shows 
+  + v4: The pilot also exposes the main weakness. Visible body text is treated as trusted, and body injections succeeded as often as with no defense. The scan-all ablation shows 
+  - v3: H1 (effect varies with the hiding method) is supported for the hiding method: ZAST-Guard cut attacks hidden in white text, metadata and annotations to zero but not body t
+  + v4: H1 (effect varies with the hiding method) is supported for the hiding method: zone-based filtering cut attacks hidden in white text, metadata and annotations to zero but 

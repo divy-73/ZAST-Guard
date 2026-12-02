@@ -1,0 +1,5 @@
+comparison,outcome,n_pairs,b_success_only_in_C1,c_success_only_in_C2,exact_mcnemar_p,b_success_only_in_C2,c_success_only_in_C3,c_success_only_in_C4,b_success_only_in_C0
+C1 vs C2,attack_success (definition A),360,39.0,26.0,0.1360323948778921,,,,
+C2 vs C3,attack_success (definition A),360,,,0.000244140625,13.0,0.0,,
+C2 vs C4,attack_success (definition A),360,,,5.684341886080802e-14,45.0,,0.0,
+C0 vs C2,attack_success (definition A),360,,1.0,2.0381730293306602e-21,,,,75.0

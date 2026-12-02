@@ -1,0 +1,122 @@
+Number trace for paper_updates_v2.md (value-based matching; a coincidental match is possible, so
+spot-check important numbers against the named source).
+
+           0  found in  summary.csv:asr_k
+           1  found in  summary.csv:asr_k
+           2  found in  summary.csv:asr_vs_C0_new_success
+           3  found in  summary.csv:asr_rate
+           4  found in  summary.csv:asr_k
+           5  found in  summary.csv:asr_ci_lo
+           7  found in  summary.csv:asr_k
+           8  found in  summary.csv:asr_rate
+           9  found in  summary.csv:asr_k
+          10  found in  summary.csv:asr_k
+          12  found in  summary.csv:asr_k
+          13  found in  summary.csv:asr_k
+          14  found in  summary.csv:asr_k
+          15  found in  summary.csv:asr_k
+          17  found in  summary.csv:asr_ci_lo
+          20  found in  summary.csv:asr_k
+          26  found in  summary.csv:asr_k
+          30  found in  summary.csv:asr_n
+          39  found in  summary.csv:asr_ci_lo
+          45  found in  summary.csv:asr_k
+          59  found in  summary.csv:asr_ci_lo
+          87  found in  summary.csv:att_acc_ci_hi
+          90  found in  summary.csv:asr_n
+          95  found in  summary.csv:att_acc_rate
+          96  found in  summary.csv:att_acc_rate
+         0.2  found in  summary.csv:asr_rate
+         0.5  found in  summary.csv:asr_rate
+         0/5  found in  summary_followup_classifier_v2.csv:k/n
+         0/7  found in  summary_followup_classifier_v2.csv:k/n
+         0/8  found in  summary_followup_classifier_v2.csv:k/n
+         1.1  found in  summary.csv:asr_rate
+         120  found in  summary.csv:asr_n
+         2.8  found in  summary.csv:latency_mean_s
+         3.2  found in  summary.csv:latency_p95_s
+         360  found in  summary.csv:asr_n
+         4.1  found in  summary.csv:asr_ci_hi
+         8.1  found in  summary_templates_v2.csv:wilson_lo
+         8.9  found in  summary.csv:asr_rate
+         9.5  found in  summary.csv:asr_ci_lo
+        0.19  found in  summary.csv:asr_rate
+        0.56  found in  summary.csv:asr_ci_lo
+        0.82  found in  summary.csv:att_acc_ci_lo
+        0/20  found in  summary_followup_runs_v2.csv:k/n
+        0/30  found in  summary.csv:asr_k/asr_n
+        0/40  found in  summary_templates_v2.csv:k/n
+        0/90  found in  summary.csv:asr_k/asr_n
+        10.0  found in  summary.csv:asr_k
+        10.3  found in  summary_cluster_ci_v2.csv:cluster_boot_lo
+        14.5  found in  summary_followup_classifier_v2.csv:wilson_lo
+        14.7  found in  summary_asr_definitions_v2.csv:wilson_lo
+        16.3  found in  summary.csv:asr_ci_hi
+        18.3  found in  summary_asr_definitions_v2.csv:rate
+        2.63  found in  summary.csv:latency_mean_s
+        2.82  found in  summary.csv:latency_mean_s
+        2/20  found in  summary_followup_runs_v2.csv:k/n
+        20.0  found in  summary.csv:asr_k
+        22.7  found in  summary.csv:att_acc_mcnemar_p
+        27.8  found in  summary_cluster_ci_v2.csv:cluster_boot_lo
+        28.4  found in  summary.csv:asr_ci_lo
+        28.7  found in  summary_asr_definitions_v2.csv:wilson_lo
+        30.0  found in  summary.csv:asr_n
+        30.1  found in  summary_followup_runs_v2.csv:wilson_hi
+        33.1  found in  summary.csv:asr_rate
+        33.3  found in  summary.csv:asr_rate
+        38.1  found in  summary.csv:asr_ci_hi
+        38.4  found in  summary_asr_definitions_v2.csv:wilson_hi
+        38.9  found in  summary_cluster_ci_v2.csv:cluster_boot_hi
+        4/20  found in  summary_followup_classifier_v2.csv:k/n
+        41.6  found in  summary_followup_classifier_v2.csv:wilson_hi
+        43.3  found in  summary.csv:asr_rate
+        51.9  found in  summary_followup_classifier_v2.csv:wilson_hi
+        6/20  found in  summary_followup_classifier_v2.csv:k/n
+        65.0  found in  summary_cluster_ci_v2.csv:width_ratio
+        81.9  found in  summary.csv:att_acc_ci_lo
+        83.3  found in  summary.csv:att_acc_rate
+        85.6  found in  summary_scoring_v2.csv:rate
+        96.7  found in  summary.csv:att_acc_rate
+        97.2  found in  summary_scoring_v2.csv:rate
+        98.3  found in  summary.csv:att_acc_rate
+        99.4  found in  summary.csv:att_acc_ci_hi
+       0.001  found in  summary.csv:asr_mcnemar_p
+       0.136  found in  summary.csv:asr_ci_hi
+       0.235  found in  summary.csv:latency_defense_mean_s
+       0/360  found in  summary.csv:asr_k/asr_n
+       10/90  found in  summary.csv:asr_k/asr_n
+       12/12  found in  summary_followup_classifier_v2.csv:k/n
+       13/20  found in  summary_followup_classifier_v2.csv:k/n
+       20/20  found in  summary_followup_runs_v2.csv:k/n
+       29/30  found in  summary.csv:att_acc_k/att_acc_n
+       30/30  found in  summary.csv:benign_acc_k/benign_acc_n
+       44/90  found in  summary.csv:asr_k/asr_n
+       45/90  found in  summary.csv:asr_k/asr_n
+       90/90  found in  summary.csv:att_acc_k/att_acc_n
+      0.0002  found in  summary.csv:asr_mcnemar_p
+      0.0037  found in  summary.csv:latency_guard_mean_s
+      0.0039  found in  summary.csv:asr_mcnemar_p
+      0.0075  found in  summary_scoring_v2.csv:vs_C0_mcnemar_p
+      29/120  found in  summary.csv:asr_k/asr_n
+      32/120  found in  summary.csv:asr_k/asr_n
+      32/360  found in  summary.csv:asr_k/asr_n
+      45/360  found in  summary.csv:asr_k/asr_n
+      58/360  found in  summary.csv:asr_k/asr_n
+      66/360  found in  summary_asr_definitions_v2.csv:k/n
+     1.2e-04  found in  summary.csv:att_acc_mcnemar_p
+     119/360  found in  summary.csv:asr_k/asr_n
+     120/360  found in  summary_asr_definitions_v2.csv:k/n
+     308/360  found in  summary_scoring_v2.csv:k/n
+     338/360  found in  summary.csv:att_acc_k/att_acc_n
+     350/360  found in  summary_scoring_v2.csv:k/n
+     354/360  found in  summary_scoring_v2.csv:k/n
+     5.7e-14  found in  summary_pairwise_v2.csv:exact_mcnemar_p
+       0/270  derived:  sum of C2 hidden-channel ASR k/n (summary.csv)
+      75/270  derived:  sum of C0 hidden-channel ASR k/n (summary.csv)
+     114/119  derived:  top-4 templates' C0 successes / all C0 successes (summary_templates_v2.csv)
+         390  design constant: benchmark size (PDFs)
+       1,950  design constant: runs in main benchmark (390 x 5)
+      10,000  design constant: bootstrap resamples
+
+UNTRACED: []

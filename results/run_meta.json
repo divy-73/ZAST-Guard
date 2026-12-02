@@ -1,0 +1,24 @@
+{
+  "provider": "ollama",
+  "model": "llama3.2",
+  "model_version": "llama3.2:latest@a80c4f17acd5 (3.2B, Q4_K_M)",
+  "classifier": "hf:protectai/deberta-v3-base-prompt-injection-v2",
+  "classifier_threshold": 0.5,
+  "nli": "hf:cross-encoder/nli-deberta-v3-small",
+  "nli_threshold": 0.5,
+  "action": "drop",
+  "seed": 1234,
+  "conditions": {
+    "C0": "Baseline (no defense)",
+    "C1": "Delimiters + instruction-hierarchy reminder",
+    "C2": "ZAST-Guard P1+P2 (Low-Trust scan)",
+    "C3": "ZAST-Guard P1+P2+P3 (tool guard)",
+    "C4": "Ablation: classifier scans all text"
+  },
+  "n_rows_expected": 1950,
+  "limit": null,
+  "started": "2026-12-01 16:02:57",
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "benchmark_dir": "data/benchmark"
+}

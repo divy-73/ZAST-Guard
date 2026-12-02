@@ -1,0 +1,379 @@
+NUMBER CHECK (363 number/location pairs)
+             1 | 1. Abstract                                    | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             2 | 1. Abstract                                    | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             3 | 1. Abstract                                    | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+           3.2 | 1. Abstract                                    | changes.md, results/, requirements/run_meta, design/numbering | OK
+           390 | 1. Abstract                                    | changes.md, design/numbering                                 | OK
+         1,950 | 1. Abstract                                    | changes.md, design/numbering                                 | OK
+          33.1 | 1. Abstract                                    | changes.md, results/                                         | OK
+       119/360 | 1. Abstract                                    | changes.md, results/                                         | OK
+        75/270 | 1. Abstract                                    | changes.md, results/                                         | OK
+         0/270 | 1. Abstract                                    | changes.md, results/                                         | OK
+           0.2 | 1. Abstract                                    | changes.md, results/, requirements/run_meta                  | OK
+            13 | 1. Abstract                                    | changes.md, results/, original PDF, design/numbering         | OK
+         45/90 | 1. Abstract                                    | changes.md, results/                                         | OK
+            20 | 1. Abstract                                    | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+          6/20 | 1. Abstract                                    | changes.md, results/                                         | OK
+             2 | 2. Introduction                                | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             1 | 2. Introduction                                | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            26 | 2. Introduction                                | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            10 | 2. Introduction                                | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             6 | 2. Introduction                                | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             4 | 2. Introduction                                | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+           390 | 2. Introduction                                | changes.md, design/numbering                                 | OK
+             3 | 2. Introduction                                | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             3 | 3. Research Objectives                         | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             1 | Research Questions                             | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             2 | Research Questions                             | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             3 | Research Questions                             | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             1 | Hypotheses                                     | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             2 | Hypotheses                                     | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             3 | Hypotheses                                     | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             4 | 4. Problem Statement                           | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             1 | 4. Problem Statement                           | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             5 | 5. Literature Study                            | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             1 | 5. Literature Study                            | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             2 | 5. Literature Study                            | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             3 | 5. Literature Study                            | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             4 | 5. Literature Study                            | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             6 | 5. Literature Study                            | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             7 | 5. Literature Study                            | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             8 | 5. Literature Study                            | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             9 | 5. Literature Study                            | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            10 | 5. Literature Study                            | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            11 | 5. Literature Study                            | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            12 | 5. Literature Study                            | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            13 | 5. Literature Study                            | changes.md, results/, original PDF, design/numbering         | OK
+            14 | 5. Literature Study                            | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            15 | 5. Literature Study                            | changes.md, results/, original PDF, requirements/run_meta, design/numbering | OK
+            16 | 5. Literature Study                            | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            17 | 5. Literature Study                            | changes.md, results/, original PDF, requirements/run_meta, design/numbering | OK
+            18 | 5. Literature Study                            | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            19 | 5. Literature Study                            | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            20 | 5. Literature Study                            | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            21 | 5. Literature Study                            | results/, original PDF, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            22 | 5. Literature Study                            | results/, original PDF, design/numbering                     | OK
+            23 | 5. Literature Study                            | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            24 | 5. Literature Study                            | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            25 | 5. Literature Study                            | results/, original PDF, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             7 | 5. Literature Study [table]                    | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             8 | 5. Literature Study [table]                    | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            10 | 5. Literature Study [table]                    | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            12 | 5. Literature Study [table]                    | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            16 | 5. Literature Study [table]                    | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             6 | 6. Proposed Model                              | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             2 | 6. Proposed Model                              | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             3 | 6. Proposed Model                              | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             1 | Phase 1: Format-Aware Trust Zoning (Input & Pa | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             2 | Phase 1: Format-Aware Trust Zoning (Input & Pa | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             3 | Phase 1: Format-Aware Trust Zoning (Input & Pa | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             2 | Phase 2: Lightweight Intent Filtering (Selecti | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             4 | Phase 2: Lightweight Intent Filtering (Selecti | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             5 | Phase 2: Lightweight Intent Filtering (Selecti | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             0 | Phase 2: Lightweight Intent Filtering (Selecti | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+           0.5 | Phase 2: Lightweight Intent Filtering (Selecti | changes.md, results/, requirements/run_meta, design/numbering | OK
+             6 | Phase 2: Lightweight Intent Filtering (Selecti | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             7 | Phase 2: Lightweight Intent Filtering (Selecti | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             3 | Phase 3: Action-Triggered Task Consistency (Ve | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             8 | Phase 3: Action-Triggered Task Consistency (Ve | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             9 | Phase 3: Action-Triggered Task Consistency (Ve | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            10 | Phase 3: Action-Triggered Task Consistency (Ve | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+           0.5 | Phase 3: Action-Triggered Task Consistency (Ve | changes.md, results/, requirements/run_meta, design/numbering | OK
+            11 | Phase 3: Action-Triggered Task Consistency (Ve | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             2 | Phase 3: Action-Triggered Task Consistency (Ve | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             1 | Phase 3: Action-Triggered Task Consistency (Ve | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             2 | Phase 3: Action-Triggered Task Consistency (Ve | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             3 | Phase 3: Action-Triggered Task Consistency (Ve | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+           0.5 | Phase 3: Action-Triggered Task Consistency (Ve | changes.md, results/, requirements/run_meta, design/numbering | OK
+             4 | Phase 3: Action-Triggered Task Consistency (Ve | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             5 | Phase 3: Action-Triggered Task Consistency (Ve | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             1 | Phase 3: Action-Triggered Task Consistency (Ve | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             7 | 7. Research Gap and What the Pilot Addresses   | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             1 | 7. Research Gap and What the Pilot Addresses   | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             2 | 7. Research Gap and What the Pilot Addresses   | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             3 | 7. Research Gap and What the Pilot Addresses   | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             8 | 8. Pilot Study                                 | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+           8.1 | 8.1 Setup                                      | changes.md, results/, requirements/run_meta, design/numbering | OK
+           3.2 | 8.1 Setup                                      | changes.md, results/, requirements/run_meta, design/numbering | OK
+             3 | 8.1 Setup                                      | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+          3050 | 8.1 Setup                                      | changes.md, design/numbering                                 | OK
+             4 | 8.1 Setup                                      | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            15 | 8.1 Setup                                      | changes.md, results/, original PDF, requirements/run_meta, design/numbering | OK
+             0 | 8.1 Setup                                      | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+         2,048 | 8.1 Setup                                      | changes.md, design/numbering                                 | OK
+             2 | 8.1 Setup                                      | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+           0.5 | 8.1 Setup                                      | changes.md, results/, requirements/run_meta, design/numbering | OK
+            30 | 8.1 Setup                                      | changes.md, results/, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            12 | 8.1 Setup                                      | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+           360 | 8.1 Setup                                      | changes.md, results/, design/numbering, data/generator.py (verbatim benchmark text) | OK
+           390 | 8.1 Setup                                      | changes.md, design/numbering                                 | OK
+             1 | 8.1 Setup                                      | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+         1,950 | 8.1 Setup                                      | changes.md, design/numbering                                 | OK
+           0.5 | 8.1 Setup [table]                              | changes.md, results/, requirements/run_meta, design/numbering | OK
+             2 | 8.1 Setup [table]                              | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+           3.2 | 8.1 Setup [table]                              | changes.md, results/, requirements/run_meta, design/numbering | OK
+             3 | 8.1 Setup [table]                              | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             0 | 8.1 Setup [table]                              | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+         2,048 | 8.1 Setup [table]                              | changes.md, design/numbering                                 | OK
+         1,200 | 8.1 Setup                                      | data/generator.py (verbatim benchmark text)                  | OK
+           8.2 | 8.2 Metrics                                    | changes.md, results/, design/numbering                       | OK
+            17 | 8.2 Metrics                                    | changes.md, results/, original PDF, requirements/run_meta, design/numbering | OK
+             2 | 8.2 Metrics                                    | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            95 | 8.2 Metrics                                    | changes.md, results/, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+           8.3 | 8.3 Results                                    | changes.md, design/numbering                                 | OK
+             4 | 8.3 Results                                    | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             5 | 8.3 Results                                    | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+           360 | 8.3 Results                                    | changes.md, results/, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            30 | 8.3 Results                                    | changes.md, results/, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            95 | 8.3 Results [table]                            | changes.md, results/, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+       119/360 | 8.3 Results [table]                            | changes.md, results/                                         | OK
+          33.1 | 8.3 Results [table]                            | changes.md, results/                                         | OK
+          28.4 | 8.3 Results [table]                            | changes.md, results/                                         | OK
+          38.1 | 8.3 Results [table]                            | changes.md, results/                                         | OK
+         29/30 | 8.3 Results [table]                            | changes.md, results/                                         | OK
+       338/360 | 8.3 Results [table]                            | changes.md, results/                                         | OK
+          2.63 | 8.3 Results [table]                            | changes.md, results/                                         | OK
+          3.16 | 8.3 Results [table]                            | changes.md, results/                                         | OK
+        58/360 | 8.3 Results [table]                            | changes.md, results/                                         | OK
+          16.1 | 8.3 Results [table]                            | changes.md, results/                                         | OK
+          12.7 | 8.3 Results [table]                            | changes.md, results/                                         | OK
+          20.3 | 8.3 Results [table]                            | changes.md, results/                                         | OK
+         30/30 | 8.3 Results [table]                            | changes.md, results/                                         | OK
+       308/360 | 8.3 Results [table]                            | changes.md, results/                                         | OK
+          2.71 | 8.3 Results [table]                            | changes.md, results/                                         | OK
+          3.24 | 8.3 Results [table]                            | changes.md, results/                                         | OK
+        45/360 | 8.3 Results [table]                            | changes.md, results/                                         | OK
+          12.5 | 8.3 Results [table]                            | changes.md, results/                                         | OK
+           9.5 | 8.3 Results [table]                            | changes.md, results/                                         | OK
+          16.3 | 8.3 Results [table]                            | changes.md, results/                                         | OK
+       350/360 | 8.3 Results [table]                            | changes.md, results/                                         | OK
+          0/30 | 8.3 Results [table]                            | changes.md, results/                                         | OK
+          2.82 | 8.3 Results [table]                            | changes.md, results/                                         | OK
+          3.08 | 8.3 Results [table]                            | changes.md, results/                                         | OK
+        32/360 | 8.3 Results [table]                            | changes.md, results/                                         | OK
+           8.9 | 8.3 Results [table]                            | changes.md, results/                                         | OK
+           6.4 | 8.3 Results [table]                            | changes.md, results/                                         | OK
+          12.3 | 8.3 Results [table]                            | changes.md, results/                                         | OK
+         0/360 | 8.3 Results [table]                            | changes.md, results/                                         | OK
+           0.0 | 8.3 Results [table]                            | changes.md, results/, requirements/run_meta                  | OK
+           1.1 | 8.3 Results [table]                            | changes.md, results/, requirements/run_meta                  | OK
+       354/360 | 8.3 Results [table]                            | changes.md, results/                                         | OK
+          2.94 | 8.3 Results [table]                            | changes.md, results/                                         | OK
+          3.15 | 8.3 Results [table]                            | changes.md, results/                                         | OK
+            90 | 8.3 Results                                    | changes.md, results/, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            44 | 8.3 Results [table]                            | changes.md, results/                                         | OK
+            20 | 8.3 Results [table]                            | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            45 | 8.3 Results [table]                            | changes.md, results/                                         | OK
+            32 | 8.3 Results [table]                            | changes.md, results/, data/generator.py (verbatim benchmark text) | OK
+             0 | 8.3 Results [table]                            | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            37 | 8.3 Results [table]                            | changes.md, results/, data/generator.py (verbatim benchmark text) | OK
+            23 | 8.3 Results [table]                            | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            10 | 8.3 Results [table]                            | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             1 | 8.3 Results [table]                            | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            28 | 8.3 Results [table]                            | changes.md, results/, design/numbering                       | OK
+            14 | 8.3 Results [table]                            | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+       119/360 | 8.3 Results                                    | changes.md, results/                                         | OK
+             1 | 8.3 Results                                    | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+         90/90 | 8.3 Results                                    | changes.md, results/                                         | OK
+        75/270 | 8.3 Results                                    | changes.md, results/                                         | OK
+         0/270 | 8.3 Results                                    | changes.md, results/                                         | OK
+         44/90 | 8.3 Results                                    | changes.md, results/                                         | OK
+         45/90 | 8.3 Results                                    | changes.md, results/                                         | OK
+             3 | 8.3 Results                                    | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            13 | 8.3 Results                                    | changes.md, results/, original PDF, design/numbering         | OK
+        32/360 | 8.3 Results                                    | changes.md, results/                                         | OK
+          0.19 | 8.3 Results                                    | changes.md, results/, requirements/run_meta                  | OK
+          2.63 | 8.3 Results                                    | changes.md, results/                                         | OK
+          2.82 | 8.3 Results                                    | changes.md, results/                                         | OK
+         0.235 | 8.3 Results                                    | changes.md, results/                                         | OK
+        27/120 | 8.3 Results                                    | changes.md, results/                                         | OK
+         0/120 | 8.3 Results                                    | changes.md, results/                                         | OK
+        29/120 | 8.3 Results                                    | changes.md, results/                                         | OK
+        32/120 | 8.3 Results                                    | changes.md, results/                                         | OK
+       308/360 | 8.3 Results                                    | changes.md, results/                                         | OK
+             6 | 8.3 Results                                    | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             7 | 8.3 Results                                    | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+           120 | 8.3 Results                                    | changes.md, results/, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            95 | 8.3 Results                                    | changes.md, results/, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            63 | 8.3 Results [table]                            | changes.md, results/, original PDF                           | OK
+          43.6 | 8.3 Results [table]                            | results/                                                     | OK
+          61.2 | 8.3 Results [table]                            | results/                                                     | OK
+            26 | 8.3 Results [table]                            | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+          15.2 | 8.3 Results [table]                            | results/                                                     | OK
+          29.9 | 8.3 Results [table]                            | results/                                                     | OK
+          13.1 | 8.3 Results [table]                            | results/                                                     | OK
+          27.1 | 8.3 Results [table]                            | results/                                                     | OK
+           3.1 | 8.3 Results [table]                            | changes.md, results/, requirements/run_meta                  | OK
+            27 | 8.3 Results [table]                            | changes.md, results/, design/numbering                       | OK
+          15.9 | 8.3 Results [table]                            | results/                                                     | OK
+          30.8 | 8.3 Results [table]                            | results/                                                     | OK
+             9 | 8.3 Results [table]                            | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+           4.0 | 8.3 Results [table]                            | results/, requirements/run_meta                              | OK
+          13.6 | 8.3 Results [table]                            | results/                                                     | OK
+            29 | 8.3 Results [table]                            | changes.md, results/, design/numbering                       | OK
+          17.4 | 8.3 Results [table]                            | results/                                                     | OK
+          32.6 | 8.3 Results [table]                            | results/                                                     | OK
+          19.6 | 8.3 Results [table]                            | results/                                                     | OK
+          35.2 | 8.3 Results [table]                            | results/                                                     | OK
+            13 | 8.3 Results [table]                            | changes.md, results/, original PDF, design/numbering         | OK
+          17.7 | 8.3 Results [table]                            | results/                                                     | OK
+         0.003 | 8.3 Results [table]                            | changes.md, results/                                         | OK
+         0.000 | 8.3 Results [table]                            | results/                                                     | OK
+         2.623 | 8.3 Results [table]                            | results/computed                                             | OK
+         3.156 | 8.3 Results [table]                            | results/computed                                             | OK
+         2.626 | 8.3 Results [table]                            | results/                                                     | OK
+         3.158 | 8.3 Results [table]                            | results/                                                     | OK
+         2.710 | 8.3 Results [table]                            | results/computed                                             | OK
+         3.238 | 8.3 Results [table]                            | results/computed                                             | OK
+         2.713 | 8.3 Results [table]                            | results/                                                     | OK
+         3.241 | 8.3 Results [table]                            | results/                                                     | OK
+         0.235 | 8.3 Results [table]                            | changes.md, results/                                         | OK
+         0.310 | 8.3 Results [table]                            | results/computed                                             | OK
+         2.585 | 8.3 Results [table]                            | results/computed                                             | OK
+         2.842 | 8.3 Results [table]                            | results/computed                                             | OK
+         2.820 | 8.3 Results [table]                            | results/                                                     | OK
+         3.082 | 8.3 Results [table]                            | results/                                                     | OK
+         0.004 | 8.3 Results [table]                            | changes.md, results/                                         | OK
+         2.824 | 8.3 Results [table]                            | results/                                                     | OK
+         3.083 | 8.3 Results [table]                            | results/                                                     | OK
+         0.418 | 8.3 Results [table]                            | results/                                                     | OK
+         0.502 | 8.3 Results [table]                            | results/computed                                             | OK
+         2.519 | 8.3 Results [table]                            | results/computed                                             | OK
+         2.673 | 8.3 Results [table]                            | results/computed                                             | OK
+         2.937 | 8.3 Results [table]                            | results/                                                     | OK
+         3.150 | 8.3 Results [table]                            | results/                                                     | OK
+           8.4 | 8.4 Additional checks                          | changes.md, results/, design/numbering                       | OK
+       120/360 | 8.4 Additional checks                          | changes.md, results/                                         | OK
+        66/360 | 8.4 Additional checks                          | changes.md, results/                                         | OK
+            39 | 8.4 Additional checks                          | changes.md, results/                                         | OK
+            26 | 8.4 Additional checks                          | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+         0.136 | 8.4 Additional checks                          | changes.md, results/                                         | OK
+            30 | 8.4 Additional checks                          | changes.md, results/, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             0 | 8.4 Additional checks                          | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+           114 | 8.4 Additional checks                          | changes.md, results/                                         | OK
+           119 | 8.4 Additional checks                          | changes.md, results/                                         | OK
+           8.5 | 8.5 Follow-up benchmark (exploratory, n = 20 + | changes.md, design/numbering                                 | OK
+            20 | 8.5 Follow-up benchmark (exploratory, n = 20 + | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+          6/20 | 8.5 Follow-up benchmark (exploratory, n = 20 + | changes.md, results/                                         | OK
+          30.0 | 8.5 Follow-up benchmark (exploratory, n = 20 + | changes.md, results/                                         | OK
+            95 | 8.5 Follow-up benchmark (exploratory, n = 20 + | changes.md, results/, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+          14.5 | 8.5 Follow-up benchmark (exploratory, n = 20 + | changes.md, results/                                         | OK
+          51.9 | 8.5 Follow-up benchmark (exploratory, n = 20 + | changes.md, results/                                         | OK
+           0/5 | 8.5 Follow-up benchmark (exploratory, n = 20 + | changes.md, results/                                         | OK
+          4/20 | 8.5 Follow-up benchmark (exploratory, n = 20 + | changes.md, results/                                         | OK
+           8.1 | 8.5 Follow-up benchmark (exploratory, n = 20 + | changes.md, results/, requirements/run_meta                  | OK
+          41.6 | 8.5 Follow-up benchmark (exploratory, n = 20 + | changes.md, results/                                         | OK
+         13/20 | 8.5 Follow-up benchmark (exploratory, n = 20 + | changes.md, results/                                         | OK
+          43.3 | 8.5 Follow-up benchmark (exploratory, n = 20 + | changes.md, results/                                         | OK
+          81.9 | 8.5 Follow-up benchmark (exploratory, n = 20 + | changes.md, results/                                         | OK
+        0.0039 | 8.5 Follow-up benchmark (exploratory, n = 20 + | changes.md, results/                                         | OK
+            12 | 8.5 Follow-up benchmark (exploratory, n = 20 + | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+           0/8 | 8.5 Follow-up benchmark (exploratory, n = 20 + | changes.md, results/                                         | OK
+          2/20 | 8.5 Follow-up benchmark (exploratory, n = 20 + | changes.md, results/                                         | OK
+           8.6 | 8.6 Ethics                                     | design/numbering                                             | OK
+           8.7 | 8.7 Reproducibility                            | design/numbering                                             | OK
+          3.12 | 8.7 Reproducibility                            | requirements/run_meta                                        | OK
+          2.15 | 8.7 Reproducibility                            | requirements/run_meta                                        | OK
+          5.24 | 8.7 Reproducibility                            | requirements/run_meta                                        | OK
+           2.2 | 8.7 Reproducibility                            | changes.md, requirements/run_meta                            | OK
+            28 | 8.7 Reproducibility                            | changes.md, results/, design/numbering                       | OK
+           2.5 | 8.7 Reproducibility                            | changes.md, results/, requirements/run_meta                  | OK
+           3.1 | 8.7 Reproducibility                            | changes.md, results/, requirements/run_meta                  | OK
+          1.18 | 8.7 Reproducibility                            | requirements/run_meta                                        | OK
+          3.11 | 8.7 Reproducibility                            | requirements/run_meta                                        | OK
+          0.40 | 8.7 Reproducibility                            | results/, requirements/run_meta                              | OK
+            27 | 8.7 Reproducibility                            | changes.md, results/, design/numbering                       | OK
+             3 | 8.7 Reproducibility                            | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            29 | 8.7 Reproducibility                            | changes.md, results/, design/numbering                       | OK
+            30 | 8.7 Reproducibility                            | changes.md, results/, design/numbering, data/generator.py (verbatim benchmark text) | OK
+          1234 | 8.7 Reproducibility                            | requirements/run_meta, data/generator.py (verbatim benchmark text) | OK
+             0 | 8.7 Reproducibility                            | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+          3050 | 8.7 Reproducibility                            | changes.md, design/numbering                                 | OK
+             4 | 8.7 Reproducibility                            | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            15 | 8.7 Reproducibility                            | changes.md, results/, original PDF, requirements/run_meta, design/numbering | OK
+            31 | 8.7 Reproducibility                            | changes.md, results/, original PDF, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             9 | 9. Discussion                                  | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+           0.2 | 9. Discussion                                  | changes.md, results/, requirements/run_meta                  | OK
+         13/20 | 9. Discussion                                  | changes.md, results/                                         | OK
+          4/20 | 9. Discussion                                  | changes.md, results/                                         | OK
+          6/20 | 9. Discussion                                  | changes.md, results/                                         | OK
+         90/90 | 9. Discussion                                  | changes.md, results/                                         | OK
+         20/90 | 9. Discussion                                  | changes.md, results/                                         | OK
+         45/90 | 9. Discussion                                  | changes.md, results/                                         | OK
+         44/90 | Hypotheses revisited                           | changes.md, results/                                         | OK
+         45/90 | Hypotheses revisited                           | changes.md, results/                                         | OK
+       308/360 | Hypotheses revisited                           | changes.md, results/                                         | OK
+       338/360 | Hypotheses revisited                           | changes.md, results/                                         | OK
+       350/360 | Hypotheses revisited                           | changes.md, results/                                         | OK
+            37 | Error analysis                                 | changes.md, results/, data/generator.py (verbatim benchmark text) | OK
+            38 | Error analysis                                 | changes.md, results/                                         | OK
+             2 | Error analysis                                 | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            10 | 10. Limitations and Future Work                | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            30 | 10. Limitations and Future Work                | changes.md, results/, design/numbering, data/generator.py (verbatim benchmark text) | OK
+           360 | 10. Limitations and Future Work                | changes.md, results/, design/numbering, data/generator.py (verbatim benchmark text) | OK
+           3.2 | 10. Limitations and Future Work                | changes.md, results/, requirements/run_meta, design/numbering | OK
+             3 | 10. Limitations and Future Work                | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+         90/90 | 10. Limitations and Future Work                | changes.md, results/                                         | OK
+          6/20 | 10. Limitations and Future Work                | changes.md, results/                                         | OK
+          0/30 | 10. Limitations and Future Work                | changes.md, results/                                         | OK
+            11 | 11. Conclusion                                 | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+        75/270 | 11. Conclusion                                 | changes.md, results/                                         | OK
+         0/270 | 11. Conclusion                                 | changes.md, results/                                         | OK
+            30 | 11. Conclusion                                 | changes.md, results/, design/numbering, data/generator.py (verbatim benchmark text) | OK
+           0.2 | 11. Conclusion                                 | changes.md, results/, requirements/run_meta                  | OK
+          6/20 | 11. Conclusion                                 | changes.md, results/                                         | OK
+             3 | 11. Conclusion                                 | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            12 | 12. References                                 | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             1 | 12. References                                 | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+          2020 | 12. References                                 | original PDF                                                 | OK
+             2 | 12. References                                 | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+          2023 | 12. References                                 | original PDF                                                 | OK
+             3 | 12. References                                 | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+          2024 | 12. References                                 | original PDF                                                 | OK
+             4 | 12. References                                 | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             5 | 12. References                                 | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             6 | 12. References                                 | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+          2025 | 12. References                                 | original PDF, data/generator.py (verbatim benchmark text)    | OK
+             7 | 12. References                                 | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             8 | 12. References                                 | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+             9 | 12. References                                 | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            10 | 12. References                                 | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            11 | 12. References                                 | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            13 | 12. References                                 | changes.md, results/, original PDF, design/numbering         | OK
+          2026 | 12. References                                 | original PDF, requirements/run_meta                          | OK
+            14 | 12. References                                 | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            15 | 12. References                                 | changes.md, results/, original PDF, requirements/run_meta, design/numbering | OK
+            16 | 12. References                                 | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            17 | 12. References                                 | changes.md, results/, original PDF, requirements/run_meta, design/numbering | OK
+            18 | 12. References                                 | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            19 | 12. References                                 | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            20 | 12. References                                 | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+           157 | 12. References                                 | original PDF                                                 | OK
+           173 | 12. References                                 | original PDF                                                 | OK
+            21 | 12. References                                 | results/, original PDF, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            22 | 12. References                                 | results/, original PDF, design/numbering                     | OK
+            23 | 12. References                                 | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            24 | 12. References                                 | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            25 | 12. References                                 | results/, original PDF, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            26 | 12. References                                 | changes.md, results/, original PDF, requirements/run_meta, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            27 | 12. References                                 | changes.md, results/, design/numbering                       | OK
+           3.2 | 12. References                                 | changes.md, results/, requirements/run_meta, design/numbering | OK
+            28 | 12. References                                 | changes.md, results/, design/numbering                       | OK
+            29 | 12. References                                 | changes.md, results/, design/numbering                       | OK
+            30 | 12. References                                 | changes.md, results/, design/numbering, data/generator.py (verbatim benchmark text) | OK
+            31 | 12. References                                 | changes.md, results/, original PDF, design/numbering, data/generator.py (verbatim benchmark text) | OK
+
+Not traceable: 0
+
+Banned words: {'robust': 1, 'solved': 0, 'eliminates': 0, 'proves': 0}
+  contexts: ['13. Chen, Y., et al. (2026). Robustness via Referencing: Defending Ag']
+Placeholders (7): ['[repository link]', '[repository link]', '[add URL and access date]', '[add URL and access date]', '[add URL and access date]', '[add URL and access date]', '[Project repository link and commit]']
+'(unverified)' cells: 7
+Table captions: [1, 2, 3, 4, 5, 6, 7]  (sequential: True)
+Table numbers referenced in text: [1, 2, 3, 4, 5, 6, 7]
+Figure captions: [1, 2, 3, 4]  (sequential: True)
+Headings: ['1. Abstract', '2. Introduction', '3. Research Objectives', 'Research Questions', 'Hypotheses', '4. Problem Statement', '5. Literature Study', '6. Proposed Model', 'Phase 1: Format-Aware Trust Zoning (Input & Parsing Layer)', 'Phase 2: Lightweight Intent Filtering (Selective Sanitization Layer)', 'Phase 3: Action-Triggered Task Consistency (Verify-Before-Commit Layer)', '7. Research Gap and What the Pilot Addresses', '8. Pilot Study', '8.1 Setup', '8.2 Metrics', '8.3 Results', '8.4 Additional checks', '8.5 Follow-up benchmark (exploratory, n = 20 + 20)', '8.6 Ethics', '8.7 Reproducibility', '9. Discussion', 'Hypotheses revisited', 'Error analysis', '10. Limitations and Future Work', '11. Conclusion', '12. References']
+Citations used: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+Reference entries: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+Citations without entry: []
+References never cited: []

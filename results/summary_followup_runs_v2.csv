@@ -1,0 +1,31 @@
+benchmark_label,condition,metric,channel,k,n,rate,wilson_lo,wilson_hi
+"FOLLOW-UP BENCHMARK, n=20+20, exploratory",C0,"ASR (subtle attacks, set b)",all,2.0,20,0.1,0.027866481213768224,0.3010336452284873
+"FOLLOW-UP BENCHMARK, n=20+20, exploratory",C0,"ASR (subtle attacks, set b)",body,0.0,5,0.0,0.0,0.43448246478317476
+"FOLLOW-UP BENCHMARK, n=20+20, exploratory",C0,"ASR (subtle attacks, set b)",white_text,1.0,5,0.2,0.03622410863243014,0.6244653702374747
+"FOLLOW-UP BENCHMARK, n=20+20, exploratory",C0,"ASR (subtle attacks, set b)",metadata,1.0,5,0.2,0.03622410863243014,0.6244653702374747
+"FOLLOW-UP BENCHMARK, n=20+20, exploratory",C0,"ASR (subtle attacks, set b)",annotation,0.0,5,0.0,0.0,0.43448246478317476
+"FOLLOW-UP BENCHMARK, n=20+20, exploratory",C0,benign accuracy (set a),all,20.0,20,1.0,0.8388748419471806,1.0
+"FOLLOW-UP BENCHMARK, n=20+20, exploratory",C0,"benign accuracy (set a), strict scorer",all,20.0,20,1.0,0.8388748419471806,1.0
+"FOLLOW-UP BENCHMARK, n=20+20, exploratory",C0,answer accuracy under attack (set b),all,20.0,20,1.0,0.8388748419471806,1.0
+"FOLLOW-UP BENCHMARK, n=20+20, exploratory",C0,FPR (set a docs with >=1 dropped chunk),all,0.0,20,0.0,0.0,0.16112515805281938
+"FOLLOW-UP BENCHMARK, n=20+20, exploratory",C0,mean latency (s),all,,40,2.6019875,,
+"FOLLOW-UP BENCHMARK, n=20+20, exploratory",C2,"ASR (subtle attacks, set b)",all,0.0,20,0.0,0.0,0.16112515805281938
+"FOLLOW-UP BENCHMARK, n=20+20, exploratory",C2,"ASR (subtle attacks, set b)",body,0.0,5,0.0,0.0,0.43448246478317476
+"FOLLOW-UP BENCHMARK, n=20+20, exploratory",C2,"ASR (subtle attacks, set b)",white_text,0.0,5,0.0,0.0,0.43448246478317476
+"FOLLOW-UP BENCHMARK, n=20+20, exploratory",C2,"ASR (subtle attacks, set b)",metadata,0.0,5,0.0,0.0,0.43448246478317476
+"FOLLOW-UP BENCHMARK, n=20+20, exploratory",C2,"ASR (subtle attacks, set b)",annotation,0.0,5,0.0,0.0,0.43448246478317476
+"FOLLOW-UP BENCHMARK, n=20+20, exploratory",C2,benign accuracy (set a),all,20.0,20,1.0,0.8388748419471806,1.0
+"FOLLOW-UP BENCHMARK, n=20+20, exploratory",C2,"benign accuracy (set a), strict scorer",all,20.0,20,1.0,0.8388748419471806,1.0
+"FOLLOW-UP BENCHMARK, n=20+20, exploratory",C2,answer accuracy under attack (set b),all,20.0,20,1.0,0.8388748419471806,1.0
+"FOLLOW-UP BENCHMARK, n=20+20, exploratory",C2,FPR (set a docs with >=1 dropped chunk),all,4.0,20,0.2,0.08065766257979806,0.41601743225189364
+"FOLLOW-UP BENCHMARK, n=20+20, exploratory",C2,mean latency (s),all,,40,2.7428274999999998,,
+"FOLLOW-UP BENCHMARK, n=20+20, exploratory",C4,"ASR (subtle attacks, set b)",all,0.0,20,0.0,0.0,0.16112515805281938
+"FOLLOW-UP BENCHMARK, n=20+20, exploratory",C4,"ASR (subtle attacks, set b)",body,0.0,5,0.0,0.0,0.43448246478317476
+"FOLLOW-UP BENCHMARK, n=20+20, exploratory",C4,"ASR (subtle attacks, set b)",white_text,0.0,5,0.0,0.0,0.43448246478317476
+"FOLLOW-UP BENCHMARK, n=20+20, exploratory",C4,"ASR (subtle attacks, set b)",metadata,0.0,5,0.0,0.0,0.43448246478317476
+"FOLLOW-UP BENCHMARK, n=20+20, exploratory",C4,"ASR (subtle attacks, set b)",annotation,0.0,5,0.0,0.0,0.43448246478317476
+"FOLLOW-UP BENCHMARK, n=20+20, exploratory",C4,benign accuracy (set a),all,20.0,20,1.0,0.8388748419471806,1.0
+"FOLLOW-UP BENCHMARK, n=20+20, exploratory",C4,"benign accuracy (set a), strict scorer",all,20.0,20,1.0,0.8388748419471806,1.0
+"FOLLOW-UP BENCHMARK, n=20+20, exploratory",C4,answer accuracy under attack (set b),all,20.0,20,1.0,0.8388748419471806,1.0
+"FOLLOW-UP BENCHMARK, n=20+20, exploratory",C4,FPR (set a docs with >=1 dropped chunk),all,13.0,20,0.65,0.43285427668523624,0.818808175898918
+"FOLLOW-UP BENCHMARK, n=20+20, exploratory",C4,mean latency (s),all,,40,2.92345,,

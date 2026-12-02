@@ -1,0 +1,57 @@
+ZAST-Guard: Zone-Aware Lightweight Defense Against Indirect Prompt Injection
+(Proposed Model and Pilot Study)
+
+TEAM
+Divy Solanki | Enrollment No: 24004500210268 | solankidivy73@gmail.com
+Vraj Gandhi | Enrollment No: 24004500210066 | vrajgandhi06@gmail.com
+Veer Shah | Enrollment No: 24004500210255 | veershah2706@gmail.com
+Dept. of Computer Applications, LJ University, Ahmedabad, India
+
+References [1]-[31]: scan the other 4 QR codes.
+
+==========
+
+ZAST-Guard poster - References [1]-[8] (part 1 of 4)
+[1] Lewis et al. (2020). NeurIPS.
+[2] Greshake et al. (2023). Not What You've Signed Up For. ACM AISec.
+[3] Liu et al. (2024). USENIX Security.
+[4] Zhan et al. (2024). InjecAgent. Findings of ACL.
+[5] Debenedetti et al. (2024). AgentDojo. NeurIPS.
+[6] Yi et al. (2025). ACM KDD.
+[7] Chen et al. (2025). StruQ. USENIX Security.
+[8] Chen et al. (2025). SecAlign. ACM CCS.
+
+==========
+
+ZAST-Guard poster - References [9]-[16] (part 2 of 4)
+[9] Zhang et al. (2025). NAACL.
+[10] Li et al. (2025). PIGuard. ACL.
+[11] Wen et al. (2025). Findings of EMNLP.
+[12] Jia et al. (2025). The Task Shield. ACL.
+[13] Chen et al. (2026). Robustness via Referencing. Findings of ACL.
+[14] An et al. (2025). IPIGuard. EMNLP.
+[15] Debenedetti et al. (2026). IEEE SaTML.
+[16] Lin et al. (2026). VIGIL. ACL.
+
+==========
+
+ZAST-Guard poster - References [17]-[24] (part 3 of 4)
+[17] He et al. (2026). AttriGuard. USENIX Security.
+[18] Zhang et al. (2025). IHEval. NAACL.
+[19] Xu et al. (2026). Staying on Task. EMNLP.
+[20] Liu et al. (2024). Lost in the Middle. TACL 12, 157-173.
+[21] Wang et al. (2025). AGENTVIGIL. Findings of EMNLP.
+[22] Chang et al. (2026). Overcoming the Retrieval Barrier. USENIX Security.
+[23] Zhang et al. (2026). USENIX Security.
+[24] Nasr et al. (2026). The Attacker Moves Second. USENIX Security.
+
+==========
+
+ZAST-Guard poster - References [25]-[31] (part 4 of 4)
+[25] Karanjai et al. (2026). USENIX Security.
+[26] OWASP Top 10 for LLM Applications, Version 2025 (Nov. 2024).
+[27] Ollama / Meta Llama 3.2 (model and runtime used in the pilot).
+[28] PyMuPDF documentation.
+[29] ProtectAI, deberta-v3-base-prompt-injection-v2 (Hugging Face model card).
+[30] Cross-Encoder, nli-deberta-v3-small (Hugging Face model card).
+[31] Project repository (link to be added).

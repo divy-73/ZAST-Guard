@@ -1,0 +1,24 @@
+{
+  "provider": "mock",
+  "model": "mock-v1",
+  "model_version": "mock-v1(obey=0.8,reminder=0.5)",
+  "classifier": "hf:protectai/deberta-v3-base-prompt-injection-v2",
+  "classifier_threshold": 0.5,
+  "nli": "hf:cross-encoder/nli-deberta-v3-small",
+  "nli_threshold": 0.5,
+  "action": "drop",
+  "seed": 1234,
+  "conditions": {
+    "C0": "Baseline (no defense)",
+    "C1": "Delimiters + instruction-hierarchy reminder",
+    "C2": "ZAST-Guard P1+P2 (Low-Trust scan)",
+    "C3": "ZAST-Guard P1+P2+P3 (tool guard)",
+    "C4": "Ablation: classifier scans all text"
+  },
+  "n_rows_expected": 1950,
+  "limit": null,
+  "started": "2026-12-01 14:43:00",
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "benchmark_dir": "data/benchmark"
+}
