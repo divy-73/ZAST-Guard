@@ -1,0 +1,4 @@
+# Extra package for the reviewer demo UI (demo/app.py). Install on top of requirements.txt:
+#   python -m pip install -r requirements_demo.txt
+# Checked with a dry run: it adds packages only and changes none of the pinned versions in requirements.txt.
+streamlit==1.68.0

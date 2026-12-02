@@ -1,0 +1,34 @@
+PAPER: ZAST-Guard: A Zone-Aware Lightweight Defense Against Indirect Prompt Injection in LLM Document Assistants
+
+STUDENTS (Sem 5, Div A - LJ University):
+1. Divy Solanki | Roll: 45 | Enr: 24004500210268
+2. Vraj Gandhi | Roll: 16 | Enr: 24004500210066
+3. Veer Shah | Roll: 43 | Enr: 24004500210255
+
+REFERENCES [1-26]:
+[1] Lewis20 RAG (NeurIPS)
+[2] Greshake23 IPI (ACM AISec)
+[3] Liu24 Formalizing PI (USENIX)
+[4] Zhan24 InjecAgent (Findings of ACL)
+[5] Debenedetti24 AgentDojo (NeurIPS)
+[6] Yi25 BIPIA (KDD)
+[7] Chen25 StruQ (USENIX)
+[8] Chen25 SecAlign (CCS)
+[9] Zhang25 MixEncodings (NAACL)
+[10] Li25 PIGuard (ACL)
+[11] Wen25 InstDetect (Findings of EMNLP)
+[12] Jia25 TaskShield (ACL)
+[13] Chen26 RefRobust (Findings of ACL)
+[14] An25 IPIGuard (EMNLP)
+[15] Debenedetti26 DesignDef (IEEE SaTML)
+[16] Lin26 VIGIL (ACL)
+[17] He26 AttriGuard (USENIX)
+[18] Zhang25 IHEval (NAACL)
+[19] Xu26 StayOnTask (EMNLP)
+[20] Liu24 LostInMiddle (TACL)
+[21] Wang25 AGENTVIGIL (Findings of EMNLP)
+[22] Chang26 RetrievalIPI (USENIX)
+[23] Zhang26 ResumeIPI (USENIX)
+[24] Nasr26 AdaptiveAttacks (USENIX)
+[25] Karanjai26 LogPoison (USENIX)
+[26] OWASP Top 10 LLM Apps (2025)

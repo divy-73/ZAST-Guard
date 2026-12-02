@@ -1,0 +1,227 @@
+Slide size: 48.0 x 33.9 in (real poster size, fonts reported at real size)
+
+== FONT SIZES: canvas pt -> printed pt on A3 (x 0.3445); minimum 26 canvas pt = 9.0 pt printed
+  1 Introduction               min  26.0 ( 9.0 printed)  max  44.0
+  2 Literature and gap         min  26.0 ( 9.0 printed)  max  44.0
+  3 Objectives and RQs         min  26.0 ( 9.0 printed)  max  44.0
+  4 System architecture        min  26.0 ( 9.0 printed)  max  44.0
+  5 Pilot setup and results    min  26.0 ( 9.0 printed)  max  44.0
+  6 Classifier stress test     min  26.0 ( 9.0 printed)  max  44.0
+  7 SWOT                       min  26.0 ( 9.0 printed)  max  44.0
+  8 Conclusion and limitations min  28.0 ( 9.6 printed)  max  44.0
+  9 Team and contact           min  26.0 ( 9.0 printed)  max  44.0
+  footer                       min  26.0 ( 9.0 printed)  max  26.0
+  key messages                 min  28.0 ( 9.6 printed)  max  28.0
+  stat tiles                   min  26.0 ( 9.0 printed)  max  76.0
+  title block                  min  34.0 (11.7 printed)  max  66.0
+  Violations of the 26 pt (9 pt printed) minimum: none
+  Elements below 26 pt:
+
+== NUMBER CHECK: number | where | source | status
+        75/270 | key messages           | paper_v4; sum of C0 hidden-channel k/n (summary.csv)                   | OK
+         0/270 | key messages           | paper_v4; sum of C2 hidden-channel k/n                                 | OK
+             3 | key messages           | paper_v4; results/summary.csv:asr_rate                                 | OK
+         33.1% | stat tiles             | paper_v4; results/summary.csv:asr_rate                                 | OK
+       119/360 | stat tiles             | paper_v4; results/summary.csv:asr_k/asr_n                              | OK
+         0/270 | stat tiles             | paper_v4; sum of C2 hidden-channel k/n                                 | OK
+        75/270 | stat tiles             | paper_v4; sum of C0 hidden-channel k/n (summary.csv)                   | OK
+         13/13 | stat tiles             | C3 tool_blocked_n = 13 (summary.csv); paper: 'blocked all 13 attacker  | OK
+           0.2 | stat tiles             | paper_v4; results/summary.csv:asr_rate                                 | OK
+          2.63 | stat tiles             | paper_v4; results/summary.csv:latency_mean_s                           | OK
+          2.82 | stat tiles             | paper_v4; results/summary.csv:latency_mean_s                           | OK
+          6/20 | stat tiles             | paper_v4; results/summary_followup_classifier_v2.csv:k/n               | OK
+             1 | 1 Introduction         | paper_v4; results/summary.csv:asr_k                                    | OK
+            26 | 1 Introduction         | paper_v4; results/summary.csv:asr_k                                    | OK
+             2 | 1 Introduction         | paper_v4; results/summary.csv:asr_vs_C0_new_success                    | OK
+           390 | 1 Introduction         | paper_v4                                                               | OK
+             2 | 2 Literature and gap   | paper_v4; results/summary.csv:asr_vs_C0_new_success                    | OK
+             1 | 2 Literature and gap   | paper_v4; results/summary.csv:asr_k                                    | OK
+             3 | 2 Literature and gap   | paper_v4; results/summary.csv:asr_rate                                 | OK
+             4 | 2 Literature and gap   | paper_v4; results/summary.csv:asr_k                                    | OK
+             5 | 2 Literature and gap   | paper_v4; results/summary.csv:asr_ci_lo                                | OK
+             6 | 2 Literature and gap   | paper_v4; results/summary.csv:asr_ci_lo                                | OK
+             7 | 2 Literature and gap   | paper_v4; results/summary.csv:asr_k                                    | OK
+             8 | 2 Literature and gap   | paper_v4; results/summary.csv:asr_rate                                 | OK
+             9 | 2 Literature and gap   | paper_v4; results/summary.csv:asr_k                                    | OK
+            10 | 2 Literature and gap   | paper_v4; results/summary.csv:asr_k                                    | OK
+            11 | 2 Literature and gap   | paper_v4; results/summary.csv:asr_k                                    | OK
+            12 | 2 Literature and gap   | paper_v4; results/summary.csv:asr_k                                    | OK
+            13 | 2 Literature and gap   | paper_v4; results/summary.csv:asr_k                                    | OK
+            14 | 2 Literature and gap   | paper_v4; results/summary.csv:asr_k                                    | OK
+            15 | 2 Literature and gap   | paper_v4; results/summary.csv:asr_k                                    | OK
+            16 | 2 Literature and gap   | paper_v4; results/summary.csv:asr_k                                    | OK
+            17 | 2 Literature and gap   | paper_v4; results/summary.csv:asr_ci_lo                                | OK
+            18 | 2 Literature and gap   | paper_v4; results/summary.csv:asr_ci_lo                                | OK
+            19 | 2 Literature and gap   | paper_v4; results/summary.csv:asr_rate                                 | OK
+            20 | 2 Literature and gap   | paper_v4; results/summary.csv:asr_k                                    | OK
+            21 | 2 Literature and gap   | paper_v4; results/summary_cluster_ci_v2.csv:cluster_boot_lo            | OK
+            22 | 2 Literature and gap   | paper_v4; results/summary.csv:asr_k                                    | OK
+            23 | 2 Literature and gap   | paper_v4; results/summary.csv:asr_k                                    | OK
+            24 | 2 Literature and gap   | paper_v4; results/summary.csv:asr_rate                                 | OK
+            25 | 2 Literature and gap   | paper_v4; results/summary.csv:asr_ci_lo                                | OK
+             3 | 3 Objectives and RQs   | paper_v4; results/summary.csv:asr_rate                                 | OK
+       119/360 | 3 Objectives and RQs   | paper_v4; results/summary.csv:asr_k/asr_n                              | OK
+            58 | 3 Objectives and RQs   | paper_v4; results/summary.csv:asr_k                                    | OK
+            45 | 3 Objectives and RQs   | paper_v4; results/summary.csv:asr_k                                    | OK
+            32 | 3 Objectives and RQs   | paper_v4; results/summary.csv:asr_k                                    | OK
+             0 | 3 Objectives and RQs   | paper_v4; results/summary.csv:asr_k                                    | OK
+             2 | 3 Objectives and RQs   | paper_v4; results/summary.csv:asr_vs_C0_new_success                    | OK
+             4 | 3 Objectives and RQs   | paper_v4; results/summary.csv:asr_k                                    | OK
+             4 | 4 System architecture  | paper_v4; results/summary.csv:asr_k                                    | OK
+             1 | 4 System architecture  | paper_v4; results/summary.csv:asr_k                                    | OK
+             2 | 4 System architecture  | paper_v4; results/summary.csv:asr_vs_C0_new_success                    | OK
+           0.5 | 4 System architecture  | paper_v4; results/summary.csv:asr_rate                                 | OK
+           3.2 | 4 System architecture  | paper_v4; results/summary.csv:latency_p95_s                            | OK
+             3 | 4 System architecture  | paper_v4; results/summary.csv:asr_rate                                 | OK
+             0 | 4 System architecture  | paper_v4; results/summary.csv:asr_k                                    | OK
+             5 | 5 Pilot setup and results | paper_v4; results/summary.csv:asr_ci_lo                                | OK
+            30 | 5 Pilot setup and results | paper_v4; results/summary.csv:asr_n                                    | OK
+            12 | 5 Pilot setup and results | paper_v4; results/summary.csv:asr_k                                    | OK
+           390 | 5 Pilot setup and results | paper_v4                                                               | OK
+         1,950 | 5 Pilot setup and results | paper_v4                                                               | OK
+           3.2 | 5 Pilot setup and results | paper_v4; results/summary.csv:latency_p95_s                            | OK
+             3 | 5 Pilot setup and results | paper_v4; results/summary.csv:asr_rate                                 | OK
+             0 | 5 Pilot setup and results | paper_v4; results/summary.csv:asr_k                                    | OK
+             2 | 5 Pilot setup and results | paper_v4; results/summary.csv:asr_vs_C0_new_success                    | OK
+          33.1 | 5 Pilot setup and results | paper_v4; results/summary.csv:asr_rate                                 | OK
+          16.1 | 5 Pilot setup and results | paper_v4; results/summary.csv:asr_rate                                 | OK
+          12.5 | 5 Pilot setup and results | paper_v4; results/summary.csv:asr_rate                                 | OK
+           8.9 | 5 Pilot setup and results | paper_v4; results/summary.csv:asr_rate                                 | OK
+           0.0 | 5 Pilot setup and results | paper_v4; results/summary.csv:asr_k                                    | OK
+       119/360 | 5 Pilot setup and results | paper_v4; results/summary.csv:asr_k/asr_n                              | OK
+        58/360 | 5 Pilot setup and results | paper_v4; results/summary.csv:asr_k/asr_n                              | OK
+        45/360 | 5 Pilot setup and results | paper_v4; results/summary.csv:asr_k/asr_n                              | OK
+        32/360 | 5 Pilot setup and results | paper_v4; results/summary.csv:asr_k/asr_n                              | OK
+         0/360 | 5 Pilot setup and results | paper_v4; results/summary.csv:asr_k/asr_n                              | OK
+           95% | 5 Pilot setup and results | paper_v4; results/summary.csv:att_acc_rate                             | OK
+         44/90 | 5 Pilot setup and results | paper_v4; results/summary.csv:asr_k/asr_n                              | OK
+         45/90 | 5 Pilot setup and results | paper_v4; results/summary.csv:asr_k/asr_n                              | OK
+         37/90 | 5 Pilot setup and results | results/summary.csv:asr_k/asr_n                                        | OK
+          0/90 | 5 Pilot setup and results | results/summary.csv:asr_k/asr_n                                        | OK
+         10/90 | 5 Pilot setup and results | results/summary.csv:asr_k/asr_n                                        | OK
+         28/90 | 5 Pilot setup and results | results/summary.csv:asr_k/asr_n                                        | OK
+           119 | 5 Pilot setup and results | paper_v4; results/summary.csv:asr_k                                    | OK
+         33.1% | 5 Pilot setup and results | paper_v4; results/summary.csv:asr_rate                                 | OK
+         29/30 | 5 Pilot setup and results | paper_v4; results/summary.csv:att_acc_k/att_acc_n                      | OK
+       338/360 | 5 Pilot setup and results | paper_v4; results/summary.csv:att_acc_k/att_acc_n                      | OK
+          2.63 | 5 Pilot setup and results | paper_v4; results/summary.csv:latency_mean_s                           | OK
+            58 | 5 Pilot setup and results | paper_v4; results/summary.csv:asr_k                                    | OK
+         16.1% | 5 Pilot setup and results | paper_v4; results/summary.csv:asr_rate                                 | OK
+         30/30 | 5 Pilot setup and results | paper_v4; results/summary.csv:benign_acc_k/benign_acc_n                | OK
+       308/360 | 5 Pilot setup and results | paper_v4; results/summary_scoring_v2.csv:k/n                           | OK
+          2.71 | 5 Pilot setup and results | paper_v4; results/summary.csv:latency_mean_s                           | OK
+            45 | 5 Pilot setup and results | paper_v4; results/summary.csv:asr_k                                    | OK
+         12.5% | 5 Pilot setup and results | paper_v4; results/summary.csv:asr_rate                                 | OK
+       350/360 | 5 Pilot setup and results | paper_v4; results/summary_scoring_v2.csv:k/n                           | OK
+          0/30 | 5 Pilot setup and results | paper_v4; results/summary.csv:asr_k/asr_n                              | OK
+          2.82 | 5 Pilot setup and results | paper_v4; results/summary.csv:latency_mean_s                           | OK
+            32 | 5 Pilot setup and results | paper_v4; results/summary.csv:asr_k                                    | OK
+          8.9% | 5 Pilot setup and results | paper_v4; results/summary.csv:asr_rate                                 | OK
+          0.0% | 5 Pilot setup and results | paper_v4; results/summary.csv:asr_k                                    | OK
+       354/360 | 5 Pilot setup and results | paper_v4; results/summary_scoring_v2.csv:k/n                           | OK
+          2.94 | 5 Pilot setup and results | paper_v4; results/summary.csv:latency_mean_s                           | OK
+           360 | 5 Pilot setup and results | paper_v4; results/summary.csv:asr_n                                    | OK
+        63/120 | 5 Pilot setup and results | results/summary.csv:asr_k/asr_n                                        | OK
+        26/120 | 5 Pilot setup and results | results/summary.csv:asr_k/asr_n                                        | OK
+        23/120 | 5 Pilot setup and results | results/summary.csv:asr_k/asr_n                                        | OK
+         0/120 | 5 Pilot setup and results | paper_v4; results/summary.csv:asr_k/asr_n                              | OK
+        27/120 | 5 Pilot setup and results | paper_v4; results/summary.csv:asr_k/asr_n                              | OK
+         9/120 | 5 Pilot setup and results | results/summary.csv:asr_k/asr_n                                        | OK
+        29/120 | 5 Pilot setup and results | paper_v4; results/summary.csv:asr_k/asr_n                              | OK
+        32/120 | 5 Pilot setup and results | paper_v4; results/summary.csv:asr_k/asr_n                              | OK
+        13/120 | 5 Pilot setup and results | results/summary.csv:asr_k/asr_n                                        | OK
+             4 | 5 Pilot setup and results | paper_v4; results/summary.csv:asr_k                                    | OK
+             6 | 6 Classifier stress test | paper_v4; results/summary.csv:asr_ci_lo                                | OK
+          6/20 | 6 Classifier stress test | paper_v4; results/summary_followup_classifier_v2.csv:k/n               | OK
+          4/20 | 6 Classifier stress test | paper_v4; results/summary_followup_classifier_v2.csv:k/n               | OK
+         13/20 | 6 Classifier stress test | paper_v4; results/summary_followup_classifier_v2.csv:k/n               | OK
+            20 | 6 Classifier stress test | paper_v4; results/summary.csv:asr_k                                    | OK
+          2/20 | 6 Classifier stress test | paper_v4; results/summary_followup_runs_v2.csv:k/n                     | OK
+             7 | 7 SWOT                 | paper_v4; results/summary.csv:asr_k                                    | OK
+         0/270 | 7 SWOT                 | paper_v4; sum of C2 hidden-channel k/n                                 | OK
+           0.2 | 7 SWOT                 | paper_v4; results/summary.csv:asr_rate                                 | OK
+         45/90 | 7 SWOT                 | paper_v4; results/summary.csv:asr_k/asr_n                              | OK
+          6/20 | 7 SWOT                 | paper_v4; results/summary_followup_classifier_v2.csv:k/n               | OK
+         13/20 | 7 SWOT                 | paper_v4; results/summary_followup_classifier_v2.csv:k/n               | OK
+             8 | 8 Conclusion and limitations | paper_v4; results/summary.csv:asr_rate                                 | OK
+        75/270 | 8 Conclusion and limitations | paper_v4; sum of C0 hidden-channel k/n (summary.csv)                   | OK
+         0/270 | 8 Conclusion and limitations | paper_v4; sum of C2 hidden-channel k/n                                 | OK
+           0.2 | 8 Conclusion and limitations | paper_v4; results/summary.csv:asr_rate                                 | OK
+            30 | 8 Conclusion and limitations | paper_v4; results/summary.csv:asr_n                                    | OK
+          4/20 | 8 Conclusion and limitations | paper_v4; results/summary_followup_classifier_v2.csv:k/n               | OK
+             3 | 8 Conclusion and limitations | paper_v4; results/summary.csv:asr_rate                                 | OK
+             9 | 9 Team and contact     | paper_v4; results/summary.csv:asr_k                                    | OK
+  24004500210268 | 9 Team and contact     | team details given by the user (qr_content.TEAM)                       | OK
+  24004500210066 | 9 Team and contact     | team details given by the user (qr_content.TEAM)                       | OK
+  24004500210255 | 9 Team and contact     | team details given by the user (qr_content.TEAM)                       | OK
+             3 | footer                 | paper_v4; results/summary.csv:asr_rate                                 | OK
+          2027 | footer                 | conference name on the logo supplied by the team (ICMOTARSS 2027)      | OK
+  NOT FOUND: 0 []
+
+== WORD CHECK
+  slide text  'Sentinel': 0 []
+  slide text  'robust': 0 []
+  slide text  'solved': 0 []
+  slide text  'eliminates': 0 []
+  slide text  'proves': 0 []
+  slide text  'state of the art': 0 []
+  slide text  'Dhvanit': 0 []
+  slide text  'YOLO': 0 []
+  slide text  'Aadhaar': 0 []
+  slide text  'Rail': 0 []
+  slide text  'TTE': 0 []
+  slide text  'Shadow Profile': 0 []
+  slide text  'ToF': 0 []
+  whole package 'Sentinel': none
+  whole package 'Dhvanit': none
+  whole package 'YOLO': none
+  whole package 'Aadhaar': none
+  whole package 'Rail-Grid': none
+  whole package 'Shadow Profile': none
+  embedded media files: 3 ['ppt/media/image1.png', 'ppt/media/image2.png', 'ppt/media/image3.png']
+
+== WORD COUNT per section
+  1 Introduction           119
+  2 Literature and gap     90
+  3 Objectives and RQs     67
+  4 System architecture    156
+  5 Pilot setup and results 172
+  6 Classifier stress test 31
+  7 SWOT                   32
+  8 Conclusion and limitations 66
+  9 Team and contact       27
+  footer                   9
+  key messages             63
+  stat tiles               36
+  title block              32
+  TOTAL (excluding references): 900
+
+== CAPTIONS AND IN-TEXT REFERENCES
+  captions: [('Figure', '1'), ('Table', '1'), ('Figure', '2'), ('Figure', '3'), ('Table', '2'), ('Table', '3'), ('Table', '4')]
+  Figure 1: referenced in text: True
+  Table 1: referenced in text: True
+  Figure 2: referenced in text: True
+  Figure 3: referenced in text: True
+  Table 2: referenced in text: True
+  Table 3: referenced in text: True
+  Table 4: referenced in text: True
+  pictures/groups without alt text: none
+
+== CONTRAST (WCAG ratio; 4.5 needed for body text, 3.0 for large/bold >= 18.7 pt)
+  body text                                            17.40:1  OK
+  body text on band/zebra                              15.91:1  OK
+  captions (grey)                                       6.48:1  OK
+  headings (white on navy)                             10.37:1  OK
+  authors (amber on navy)                               6.31:1  OK
+  placeholders (dark orange on white)                   6.65:1  OK
+  footer placeholder (amber on navy)                    6.31:1  OK
+  blocked cell (dark blue on tint)                      6.36:1  OK
+  not-blocked cell (dark orange on tint)                5.45:1  OK
+  warning tile (dark orange on amber tint)              5.96:1  OK
+  warning tile label (ink on amber tint)               15.60:1  OK
+  chart label C3 (white on accent1, 22 pt bold)         3.81:1  OK (large text)
+  chart label C1 (ink on amber)                        10.60:1  OK
+  chart label C0 (white on grey)                        6.48:1  OK
+  SWOT letter S (white on accent1, 28 pt bold)          3.81:1  OK (large text)
+  SWOT letter W (white on accent6, 28 pt bold)          3.89:1  OK (large text)
+  follow-up values (navy on white)                     10.37:1  OK
